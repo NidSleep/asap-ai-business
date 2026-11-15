@@ -16,6 +16,7 @@ import { ButtonLink } from "@/components/motion/button";
 import { DemoHint, DemoLink } from "@/components/site/demo-link";
 import { Brand, LangSwitch } from "@/components/site/header";
 import { HeroPhone } from "@/components/site/hero-phone";
+import { ConversationPreview } from "@/components/site/conversation-story";
 import {useBrand} from "@/lib/brand";
 import { WaveMark } from "@/components/site/mark";
 import { Beat, EASE, usePlayback } from "@/components/site/playback";
@@ -67,6 +68,7 @@ function DemoButton({ size = "lg", className }: { size?: "md" | "lg"; className?
 
 export function Hero() {
   const { t, lang } = useLang();
+  const brand = useBrand();
   return (
     <section id="top" className="relative overflow-hidden">
       <div aria-hidden="true" className="ridge pointer-events-none absolute inset-0" />
@@ -104,7 +106,7 @@ export function Hero() {
             ))}
           </ul>
         </div>
-        <HeroPhone />
+        {brand?.slug === "asep" ? <ConversationPreview /> : <HeroPhone />}
       </Shell>
     </section>
   );

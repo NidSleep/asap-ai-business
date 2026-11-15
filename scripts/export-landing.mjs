@@ -9,7 +9,7 @@ fs.rmSync(stage,{recursive:true,force:true});
 fs.mkdirSync(stage,{recursive:true});
 for(const dir of ['components','lib'])fs.cpSync(path.join(root,dir),path.join(stage,dir),{recursive:true});
 fs.mkdirSync(path.join(stage,'app'),{recursive:true});
-for(const file of ['app/globals.css','app/layout.tsx','package.json','tsconfig.json'])fs.copyFileSync(path.join(root,file),path.join(stage,file));
+for(const file of ['app/globals.css','app/conversation.css','app/layout.tsx','package.json','tsconfig.json'])fs.copyFileSync(path.join(root,file),path.join(stage,file));
 let page=fs.readFileSync('app/[brand]/page.tsx','utf8');
 page=page.replace("import {notFound} from 'next/navigation';",'').replace("import {loadBrand,publicConfig} from '@/server/brands.mjs';",'');
 page=page.replace("export const dynamic='force-dynamic';",'');

@@ -1,0 +1,73 @@
+/* Additive ASEP motion chapter. Existing logo, palette and page stay intact. */
+.conversation-preview { padding: 16px 24px 24px; color: white; display: flex; flex-direction: column; flex: 1; }
+.conversation-preview .story-eyebrow { color: #ccc; font-size: 12px; letter-spacing: .04em; }
+.preview-heading { font-size: 30px; line-height: 36px; letter-spacing: -.03em; margin: 16px 0; }
+.preview-question { padding: 16px; background: #fff; color: #171717; font-size: 14px; line-height: 20px; border-radius: 8px; margin-left: 16px; }
+.preview-response { margin-top: 32px; }
+.preview-response span { font-size: 12px; letter-spacing: .1em; color: #ccc; }
+.preview-response p { font-size: 20px; line-height: 28px; margin-top: 8px; }
+.preview-handoff { display: flex; gap: 12px; align-items: center; color: #ccc; font-size: 14px; line-height: 20px; margin: 24px 0 32px; }
+.preview-link { margin-top: auto; display: flex; align-items: center; justify-content: space-between; background: #fff; color: #171717; min-height: 48px; padding: 12px; border-radius: 8px; font-size: 14px; font-weight: 600; }
+.preview-note { font-size: 12px; line-height: 16px; text-align: center; color: #ccc; margin-top: 16px; }
+.conversation-preview { gap: 16px; }
+.conversation-preview > * { margin: 0; flex-shrink: 0; }
+.conversation-preview .preview-heading { font-size: 24px; line-height: 32px; }
+.conversation-preview .preview-question { padding: 12px; }
+.conversation-preview .preview-link { margin-top: auto; }
+.conversation-preview .preview-note { font-size: 12px; }
+[data-brand="asep"] .ridge { background: #fafafa; }
+.conversation-story { background: #f5f5f5; padding: 96px 0 64px; }
+.story-shell { max-width: 1200px; margin: auto; padding: 0 32px; }
+.story-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 64px; margin-bottom: 80px; align-items: end; }
+.story-eyebrow { font-size: 12px; line-height: 16px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; }
+.story-intro > .story-eyebrow { grid-column: 1 / -1; }
+.story-intro h2 { font-size: 60px; line-height: 1; letter-spacing: -.04em; font-weight: 600; text-wrap: balance; }
+.story-intro > p:not(.story-eyebrow) { max-width: 400px; font-size: 18px; line-height: 28px; color: #5e5a6e; }
+.story-jump { grid-column: 2; display: flex; align-items: center; justify-content: space-between; max-width: 400px; min-height: 48px; font-size: 14px; font-weight: 600; }
+.story-jump span { transition: transform .5s cubic-bezier(.22,1,.36,1); }
+.story-jump:hover span { transform: translateY(4px); }
+.story-flow { position: relative; }
+.story-track { position: absolute; top: 24px; bottom: 24px; left: 23px; width: 2px; background: #ddd; }
+.story-track > span { display: block; height: 100%; background: #333; transform-origin: top; }
+.story-beat { display: grid; grid-template-columns: 48px 1fr 1.1fr; align-items: start; gap: 40px; position: relative; padding-bottom: 80px; }
+.story-beat:last-child { padding-bottom: 0; }
+.story-number { display: grid; place-items: center; width: 48px; height: 48px; background: #f5f5f5; border: 1px solid #bbb; border-radius: 50%; font-size: 14px; font-weight: 600; z-index: 1; }
+.story-explanation { padding-top: 16px; }
+.story-explanation h3 { white-space: pre-line; font-size: 30px; line-height: 36px; letter-spacing: -.03em; font-weight: 600; margin: 16px 0; text-wrap: balance; }
+.story-explanation > p:last-child { font-size: 16px; line-height: 24px; color: #5e5a6e; max-width: 320px; }
+.story-transcript { background: #fff; border: 1px solid #ddd; border-radius: 16px; padding: 24px; box-shadow: 0 12px 32px #00000005; min-width: 0; }
+.story-card-heading { display: flex; justify-content: space-between; gap: 16px; font-size: 12px; line-height: 16px; color: #5e5a6e; margin-bottom: 32px; }
+.story-customer { margin-left: 32px; background: #f1f1f1; border-radius: 8px; padding: 16px; font-size: 16px; line-height: 24px; }
+.story-speaker { font-size: 12px; letter-spacing: .08em; font-weight: 600; margin: 24px 0 8px; }
+.story-reply { font-size: 20px; line-height: 28px; letter-spacing: -.02em; padding-right: 16px; }
+.story-context { margin-top: 24px; }
+.story-context summary { min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; font-size: 14px; font-weight: 600; border-radius: 8px; padding: 8px; margin: 0 -8px; transition: background-color .3s cubic-bezier(.22,1,.36,1); }
+.story-context summary::-webkit-details-marker { display: none; }
+.story-context summary:hover { background: #f5f5f5; }
+.story-context summary:active { transform: scale(.98); }
+.story-context summary span { font-size: 24px; transition: transform .5s cubic-bezier(.22,1,.36,1); }
+.story-context[open] summary span { transform: rotate(45deg); }
+.story-context > p { color: #5e5a6e; font-size: 14px; line-height: 20px; padding: 8px 0 16px; }
+.story-meter { height: 2px; background: #eee; margin-top: 16px; }
+.story-meter span { display: block; height: 100%; background: #333; transform-origin: left; }
+.story-disclaimer { margin: 48px 0 0 88px; font-size: 12px; line-height: 16px; color: #5e5a6e; max-width: 640px; }
+@media (max-width: 767px) {
+ .conversation-story { padding: 64px 0 48px; }
+ .story-shell { padding: 0 24px; }
+ .story-intro { display: block; margin-bottom: 48px; }
+ .story-intro h2 { font-size: 36px; line-height: 40px; margin: 16px 0 24px; }
+ .story-jump { margin-top: 16px; }
+ .story-beat { grid-template-columns: 32px minmax(0,1fr); gap: 16px; padding-bottom: 48px; }
+ .story-number { width: 32px; height: 32px; font-size: 12px; }
+ .story-track { left: 15px; }
+ .story-explanation { padding-top: 8px; }
+ .story-explanation h3 { font-size: 24px; line-height: 32px; }
+ .story-transcript { grid-column: 2; padding: 16px; transform: none !important; }
+ .story-customer { margin-left: 0; padding: 12px; }
+ .story-reply { font-size: 18px; line-height: 28px; padding-right: 0; }
+ .story-card-heading { margin-bottom: 24px; }
+ .story-disclaimer { margin-left: 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+ .conversation-story *, .conversation-story *::before { transform: none !important; transition: none !important; }
+}
