@@ -13,6 +13,13 @@ try{for(const width of [320,390,1440]){
  assert.ok(links.some(l=>l.href==='https://t.me/ASEP_Demobot'));assert.ok(links.some(l=>l.href==='https://asep-radxa.tail435239.ts.net/asep-demo/'));
  assert.ok(links.every(l=>['https://t.me/ASEP_Demobot','https://asep-radxa.tail435239.ts.net/asep-demo/'].includes(l.href)),JSON.stringify(links));
  const text=await page.locator('body').innerText();assert.ok(!/wave mind|wave ai|contact pending|wa\.me/i.test(text));assert.equal(await page.locator('#pricing').count(),0);
+ assert.ok(!/30.second|days 1, 3|reads every chat|WhatsApp|Messenger|Instagram|sells on its own|30 秒|自动跟进。/.test(text),'Unverified capabilities must not appear as ASEP marketing claims');
+ assert.match(text,/Give every enquiry/);assert.match(text,/Telegram and web demo/);
+ assert.equal(await page.locator('#level-panel').count(),0,'Wave capability comparisons are not ASEP demo features');
+ await page.getByRole('button',{name:'Does it book appointments or notify my team?',exact:true}).click();
+ await page.getByText('No external booking or team notifications are connected in this demo.',{exact:false}).waitFor();
+ await page.getByRole('button',{name:'Where can I try ASEP?',exact:true}).click();
+ await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
  assert.equal(await page.locator('img[src="/brands/asep/assets/asep-wordmark.svg"]').count()>0,true);
  await page.screenshot({path:`${evidence}/top-${width}.png`});
  if(width<768){await page.getByRole('button',{name:'Open menu',exact:true}).click();await page.getByRole('button',{name:'Close menu',exact:true}).waitFor();await page.keyboard.press('Escape');}

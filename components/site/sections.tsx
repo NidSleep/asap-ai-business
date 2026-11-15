@@ -34,6 +34,7 @@ import {
 } from "@/lib/content";
 import { useLang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { asepHero, asepFeatures, asepFaq, asepFinale } from "@/lib/asep-content";
 
 function Shell({ children, className }: { children: ReactNode; className?: string }) {
   return <div className={cn("px-safe mx-auto w-full max-w-[1200px]", className)}>{children}</div>;
@@ -69,6 +70,7 @@ function DemoButton({ size = "lg", className }: { size?: "md" | "lg"; className?
 export function Hero() {
   const { t, lang } = useLang();
   const brand = useBrand();
+  const content = brand.slug === "asep" ? asepHero : hero;
   return (
     <section id="top" className="relative overflow-hidden">
       <div aria-hidden="true" className="ridge pointer-events-none absolute inset-0" />
@@ -76,12 +78,12 @@ export function Hero() {
         <div className="max-w-[740px]">
           {/* Chinese breaks only at the phrase marks in the copy, never mid-word. */}
           <h1 className={cn("font-display text-[clamp(34px,4.5vw,56px)] font-bold leading-[1.08] tracking-[-0.04em] text-ink", lang === "zh" && "break-keep [overflow-wrap:anywhere]")}>
-            <span className="block text-balance">{t(hero.title)}</span>
-            <span className="mt-1 block text-balance text-brand">{t(hero.titleAccent)}</span>
+            <span className="block text-balance">{t(content.title)}</span>
+            <span className="mt-1 block text-balance text-brand">{t(content.titleAccent)}</span>
           </h1>
           {/* Two roles, one line each, so the split between them is obvious. */}
           <ul className="mt-6 grid max-w-[560px] gap-2.5 text-[17px] leading-[1.6] text-muted-foreground sm:text-[18px]">
-            {hero.roles.map((role) => (
+            {content.roles.map((role) => (
               <li key={role.name.en}>
                 <strong className="font-semibold text-ink">{t(role.name)}</strong>
                 {lang === "zh" ? "：" : ": "}
@@ -92,13 +94,13 @@ export function Hero() {
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <DemoButton className="text-[15px]" />
             <ButtonLink href="#how" variant="ghost" size="lg" className="text-[15px] text-ink hover:text-ink">
-              {t(hero.secondary)}
+              {t(content.secondary)}
               <ArrowRight className="size-4" />
             </ButtonLink>
           </div>
           <DemoHint className="mt-3" />
           <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-[14px] text-muted-foreground">
-            {hero.trust.map((item) => (
+            {content.trust.map((item) => (
               <li key={item.en} className="flex items-center gap-2">
                 <Check className="size-4 text-brand" strokeWidth={3} />
                 {t(item)}
@@ -590,14 +592,15 @@ export function Levels() {
 
 export function Features() {
   const { t } = useLang();
+  const content = useBrand().slug === "asep" ? asepFeatures : features;
   // The client asked for this section by name; Levels already explains how
   // each feature works, so here each one says only what it does for the owner.
   return (
     <section id="features" className="bg-secondary/60 py-24 sm:py-28">
       <Shell>
-        <H2 className="max-w-[640px]">{t(features.title)}</H2>
+        <H2 className="max-w-[640px]">{t(content.title)}</H2>
         <dl className="mt-12 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
-          {features.items.map((item) => (
+          {content.items.map((item) => (
             <div key={item.key} className="border-t border-ink/15 pt-6">
               <dt className="text-[18px] font-semibold text-ink">{t(item.title)}</dt>
               <dd className="mt-2.5 text-[16px] leading-relaxed text-muted-foreground">{t(item.body)}</dd>
@@ -710,19 +713,20 @@ export function Pricing() {
 
 export function Faq() {
   const { t } = useLang();
+  const content = useBrand().slug === "asep" ? asepFaq : faq;
   return (
     <section id="faq" className="py-24 sm:py-28">
       <Shell className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-20">
-        <H2>{t(faq.title)}</H2>
+        <H2>{t(content.title)}</H2>
         <BouncyAccordion
-          defaultValue={faq.items[0].id}
+          defaultValue={content.items[0].id}
           // Long questions wrap instead of being cut off with an ellipsis on phones.
           classNames={{
             title: "whitespace-normal overflow-visible py-3 leading-snug",
             // The item card clips overflow, so the focus ring is drawn inside it.
             trigger: "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-[var(--focus-ring)] focus-visible:-outline-offset-4",
           }}
-          items={faq.items.map((item) => ({ id: item.id, title: t(item.q), description: t(item.a) }))}
+          items={content.items.map((item) => ({ id: item.id, title: t(item.q), description: t(item.a) }))}
         />
       </Shell>
     </section>
@@ -748,6 +752,7 @@ function CurrentYear() {
 
 export function Finale() {
  const brand=useBrand();
+ const content = brand.slug === "asep" ? asepFinale : finale;
   const { t } = useLang();
   return (
     <>
@@ -756,9 +761,9 @@ export function Finale() {
           <div className="relative overflow-hidden rounded-[36px] bg-brand-gradient px-6 py-20 text-center sm:px-16">
             <div className="relative flex flex-col items-center">
               <h2 className="max-w-[720px] break-keep [overflow-wrap:anywhere] font-display text-[clamp(30px,4.4vw,54px)] font-bold leading-[1.06] tracking-[-0.03em] text-balance text-white">
-                {t(finale.title)}
+                {t(content.title)}
               </h2>
-              <p className="mt-5 max-w-[480px] text-[17px] text-white">{t(finale.sub)}</p>
+              <p className="mt-5 max-w-[480px] text-[17px] text-white">{t(content.sub)}</p>
               <DemoButton className="mt-10 bg-white text-[15px] text-ink hover:bg-white/90" />
               <DemoHint className="mt-3 text-white" />
             </div>
@@ -769,7 +774,7 @@ export function Finale() {
         <Shell className="flex flex-col gap-6 py-10 text-[14px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-col gap-3">
             <Brand />
-            <p>{t(finale.footer)}</p>
+            <p>{t(content.footer)}</p>
             {/* Shown only once the client supplies real details (lib/content.ts CONTACT). */}
             {CONTACT.whatsapp || CONTACT.email || CONTACT.company ? (
               <address className="flex flex-col gap-1 not-italic">
