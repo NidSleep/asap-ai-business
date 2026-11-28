@@ -1,0 +1,3 @@
+html:not(.js) .choices,html:not(.js) .demo-actions{display:none!important}
+/* Narrow-screen paper retains its full caption and arrow. */
+@media(max-width:700px){.message-stage{height:355px}.paper-front p{font-family:'Times New Roman',serif;font-size:34px}.paper-foot{margin-top:25px}}
