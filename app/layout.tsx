@@ -15,14 +15,14 @@ const text = Instrument_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Wave AI — AI Chatbot Platform for Businesses",
+  title: "TronSales — AI Chatbot Platform for Businesses",
   description:
-    "Wave AI is an AI chatbot platform for businesses. Train it on your own FAQs, price lists and documents; it answers customers on WhatsApp, Telegram or your website in English or Chinese, and hands over to your team when a person should step in.",
+    "TronSales is an AI chatbot platform for businesses. Train it on your own FAQs, price lists and documents; it answers customers on WhatsApp, Telegram or your website in English or Chinese, and hands over to your team when a person should step in.",
   openGraph: {
-    title: "Wave AI — Customers message at 11pm. Your team wakes up to a ready lead.",
+    title: "TronSales — Customers message at 11pm. Your team wakes up to a ready lead.",
     description:
       "An AI chatbot platform that answers customers from your own material, in their language, and hands your team a clear brief.",
-    siteName: "Wave AI",
+    siteName: "TronSales",
     type: "website",
   },
 };

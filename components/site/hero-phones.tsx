@@ -116,8 +116,8 @@ function OwnerScreen({ story, shown }: { story: Story; shown: boolean }) {
         <NotificationStack
           items={items}
           defaultExpanded
-          collapsedLabel="Wave AI"
-          expandedLabel="Wave AI"
+          collapsedLabel="TronSales"
+          expandedLabel="TronSales"
           classNames={{
             card: "bg-white/[0.07] backdrop-blur-xl border-white/10",
             title: "text-[12.5px] text-white",

@@ -369,7 +369,7 @@ export function Difference() {
             <p className="px-5 py-4 text-muted-foreground sm:px-8">{t(difference.typical)}</p>
             <p className="flex items-center gap-2 bg-wave-soft px-5 py-4 text-white sm:px-8">
               <WaveMark className="h-3 w-4 text-wave" />
-              Wave AI
+              TronSales
             </p>
           </div>
           {difference.rows.map((row) => (
@@ -530,7 +530,7 @@ export function Finale() {
         <Shell className="flex flex-col gap-4 py-10 text-[14px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <Brand />
           <p>{t(finale.footer)}</p>
-          <p>© {new Date().getFullYear()} Wave AI</p>
+          <p>© {new Date().getFullYear()} TronSales</p>
         </Shell>
       </footer>
     </>

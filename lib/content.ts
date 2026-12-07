@@ -12,7 +12,7 @@ export type DiagnosticKey =
 
 export const nav: { href: string; label: Copy }[] = [
   { href: "#how", label: { en: "How it works", zh: "运作方式" } },
-  { href: "#difference", label: { en: "Why Wave AI", zh: "为什么选择 Wave AI" } },
+  { href: "#difference", label: { en: "Why TronSales", zh: "为什么选择 TronSales" } },
   { href: "#diagnostic", label: { en: "Lead check", zh: "询问检查" } },
   { href: "#faq", label: { en: "FAQ", zh: "常见问题" } },
 ];
@@ -24,8 +24,8 @@ export const hero = {
     zh: "顾客半夜发来询问，团队早上收到整理好的商机。",
   },
   lede: {
-    en: "Train Wave AI on your own FAQs, price lists and documents. It answers customers on WhatsApp, Telegram or your website in English or Chinese, and hands over to your team when a person should step in.",
-    zh: "用你自己的 FAQ、价目表和文件训练 Wave AI。它在 WhatsApp、Telegram 或网站上用中文或英文回答顾客，需要真人时就转给你的团队。",
+    en: "Train TronSales on your own FAQs, price lists and documents. It answers customers on WhatsApp, Telegram or your website in English or Chinese, and hands over to your team when a person should step in.",
+    zh: "用你自己的 FAQ、价目表和文件训练 TronSales。它在 WhatsApp、Telegram 或网站上用中文或英文回答顾客，需要真人时就转给你的团队。",
   },
   cta: { en: "Talk to the Agent", zh: "咨询 Agent" },
   secondary: { en: "See how it works", zh: "看看怎么运作" },
@@ -86,7 +86,7 @@ export const stories: Story[] = [
     morning: [
       { id: "facial", title: { en: "Hydrating facial · booked", zh: "补水护理 · 已预约" }, description: { en: "Sat 3:30 pm · check package balance", zh: "周六 3:30 pm · 待查配套余额" }, meta: "11:07 pm" },
       { id: "bridal", title: { en: "Bridal makeup · wants a quote", zh: "新娘化妆 · 想要报价" }, description: { en: "Needs a quote from your team", zh: "需要团队报价" }, meta: "10:21 pm" },
-      { id: "brow", title: { en: "Brow embroidery · comparing", zh: "绣眉 · 正在比较" }, description: { en: "Wave AI follows up at 10 am", zh: "Wave AI 早上 10 点跟进" }, meta: "9:40 pm" },
+      { id: "brow", title: { en: "Brow embroidery · comparing", zh: "绣眉 · 正在比较" }, description: { en: "TronSales follows up at 10 am", zh: "TronSales 早上 10 点跟进" }, meta: "9:40 pm" },
     ],
   },
   {
@@ -110,7 +110,7 @@ export const stories: Story[] = [
     morning: [
       { id: "mk", title: { en: "Mont Kiara 3-bed · viewing", zh: "Mont Kiara 三房 · 已约看房" }, description: { en: "Sat 11 am · owner to confirm price", zh: "周六 11 am · 待屋主确认价格" }, meta: "11:07 pm" },
       { id: "bangsar", title: { en: "Bangsar studio · video tour", zh: "Bangsar 单间 · 想看视频" }, description: { en: "Needs your agent to send one", zh: "需要经纪人发送" }, meta: "10:02 pm" },
-      { id: "cheras", title: { en: "Cheras terrace · to buy", zh: "Cheras 排屋 · 想买" }, description: { en: "Wave AI follows up at 10 am", zh: "Wave AI 早上 10 点跟进" }, meta: "8:15 pm" },
+      { id: "cheras", title: { en: "Cheras terrace · to buy", zh: "Cheras 排屋 · 想买" }, description: { en: "TronSales follows up at 10 am", zh: "TronSales 早上 10 点跟进" }, meta: "8:15 pm" },
     ],
   },
   {
@@ -134,7 +134,7 @@ export const stories: Story[] = [
     morning: [
       { id: "p5", title: { en: "P5 Maths · trial booked", zh: "小五数学 · 已约试听" }, description: { en: "Sat 10:00 am · confirm fees", zh: "周六 10:00 am · 待确认学费" }, meta: "11:07 pm" },
       { id: "s2", title: { en: "Sec 2 Science · asked fees", zh: "中二科学 · 询问学费" }, description: { en: "Needs a price from your team", zh: "需要团队提供价格" }, meta: "9:52 pm" },
-      { id: "p3", title: { en: "P3 English · choosing a slot", zh: "小三英文 · 正在选时段" }, description: { en: "Wave AI follows up at 10 am", zh: "Wave AI 早上 10 点跟进" }, meta: "8:15 pm" },
+      { id: "p3", title: { en: "P3 English · choosing a slot", zh: "小三英文 · 正在选时段" }, description: { en: "TronSales follows up at 10 am", zh: "TronSales 早上 10 点跟进" }, meta: "8:15 pm" },
     ],
   },
 ];
@@ -147,7 +147,7 @@ export const phones: { label: Copy; time: string }[] = [
 ];
 
 export const chatUi = {
-  answeredBy: { en: "Answered by Wave AI", zh: "由 Wave AI 回复" },
+  answeredBy: { en: "Answered by TronSales", zh: "由 TronSales 回复" },
   newEnquiry: { en: "New enquiry", zh: "新询问" },
   overnight: { en: "Overnight", zh: "昨晚" },
   swipe: { en: "Swipe a row to act on it", zh: "滑动一行即可处理" },
@@ -161,8 +161,8 @@ export const chatUi = {
 export const how = {
   title: { en: "Set up once. It works every night after.", zh: "设置一次，之后每晚都在工作。" },
   lede: {
-    en: "No scripts or decision trees to maintain. Give Wave AI what your staff already know, connect the channels your customers use, and decide when a person takes over.",
-    zh: "不需要写脚本或维护流程图。把员工已经知道的资料交给 Wave AI，接上顾客常用的渠道，再决定什么时候由真人接手。",
+    en: "No scripts or decision trees to maintain. Give TronSales what your staff already know, connect the channels your customers use, and decide when a person takes over.",
+    zh: "不需要写脚本或维护流程图。把员工已经知道的资料交给 TronSales，接上顾客常用的渠道，再决定什么时候由真人接手。",
   },
   steps: [
     { key: "train", label: { en: "Train", zh: "训练" } },
@@ -173,8 +173,8 @@ export const how = {
   train: {
     title: { en: "Train it on your own material", zh: "用你自己的资料训练" },
     body: {
-      en: "Upload the documents your staff already use. Wave AI answers from them, and says so when something isn’t covered instead of making it up.",
-      zh: "上传员工平时用的文件。Wave AI 根据这些资料回答；资料里没有的，它会直接说明，不会编造。",
+      en: "Upload the documents your staff already use. TronSales answers from them, and says so when something isn’t covered instead of making it up.",
+      zh: "上传员工平时用的文件。TronSales 根据这些资料回答；资料里没有的，它会直接说明，不会编造。",
     },
     sources: [
       { en: "FAQ", zh: "常见问题" },
@@ -198,15 +198,15 @@ export const how = {
     ],
     connected: { en: "Connected", zh: "已连接" },
     crm: {
-      en: "Calendar and CRM are connected only after we verify a secure API, webhook or supported integration, and agree what Wave AI may read or change.",
+      en: "Calendar and CRM are connected only after we verify a secure API, webhook or supported integration, and agree what TronSales may read or change.",
       zh: "日历与 CRM 只在确认安全的 API、Webhook 或受支持的整合方式，并约定可读取或修改的范围后才会连接。",
     },
   },
   answer: {
     title: { en: "It answers, asks, and moves the lead forward", zh: "它会回答、追问，并推进商机" },
     body: {
-      en: "Here is one full enquiry, with what Wave AI is doing at each turn.",
-      zh: "以下是一个完整的询问，并标注 Wave AI 每一步在做什么。",
+      en: "Here is one full enquiry, with what TronSales is doing at each turn.",
+      zh: "以下是一个完整的询问，并标注 TronSales 每一步在做什么。",
     },
     notes: {
       language: { en: "Replies in the language the customer writes in.", zh: "用顾客使用的语言回复。" },
@@ -227,7 +227,7 @@ export const how = {
 };
 
 export const brief = {
-  from: { en: "Wave AI · to your agent", zh: "Wave AI · 发给经纪人" },
+  from: { en: "TronSales · to your agent", zh: "TronSales · 发给经纪人" },
   title: { en: "New viewing request", zh: "新看房预约" },
   rows: [
     { k: { en: "Listing", zh: "房源" }, v: { en: "Mont Kiara, 3-bedroom, for rent", zh: "Mont Kiara 三房，出租" } },
@@ -245,8 +245,8 @@ export const brief = {
 export const difference = {
   title: { en: "Answering a question is not the same as moving a lead forward.", zh: "回答问题，不等于推进商机。" },
   lede: {
-    en: "Wave AI keeps track of what the customer has already said, asks for what is still missing, and brings the conversation back to the next step after an interruption.",
-    zh: "Wave AI 记得顾客已经说过什么，只追问还缺少的资料，并在插问之后把对话带回下一步。",
+    en: "TronSales keeps track of what the customer has already said, asks for what is still missing, and brings the conversation back to the next step after an interruption.",
+    zh: "TronSales 记得顾客已经说过什么，只追问还缺少的资料，并在插问之后把对话带回下一步。",
   },
   typical: { en: "A typical FAQ chatbot", zh: "一般 FAQ 聊天机器人" },
   rows: [
@@ -262,7 +262,7 @@ export const diagnostic = {
   title: { en: "Where do good enquiries get stuck?", zh: "优质询问卡在哪一步？" },
   resultLabel: { en: "How this enquiry moves", zh: "这条询问如何继续推进" },
   today: { en: "Today", zh: "现在" },
-  agent: { en: "Wave AI", zh: "Wave AI" },
+  agent: { en: "TronSales", zh: "TronSales" },
   team: { en: "Your team", zh: "你的团队" },
   cta: { en: "Start with this problem", zh: "从这个问题开始" },
   privacy: {
@@ -321,7 +321,7 @@ export const diagnostic = {
 };
 
 export const safety = {
-  title: { en: "Wave AI won’t make promises your business hasn’t made.", zh: "Wave AI 不会替你乱做承诺。" },
+  title: { en: "TronSales won’t make promises your business hasn’t made.", zh: "TronSales 不会替你乱做承诺。" },
   items: [
     { en: "Answers only from the material you give it", zh: "只根据你提供的资料回答" },
     { en: "No invented prices, discounts or availability", zh: "不编造价格、优惠或空档" },
@@ -346,8 +346,8 @@ export const faq = {
       id: "handoff",
       q: { en: "Can my team take over a conversation?", zh: "团队可以接手对话吗？" },
       a: {
-        en: "Yes. Wave AI hands over when a customer needs a person or asks something outside your material, and anyone on your team can step into the chat from the dashboard.",
-        zh: "可以。顾客需要真人、或问到资料以外的问题时，Wave AI 会转给团队；团队任何人都可以从后台接手对话。",
+        en: "Yes. TronSales hands over when a customer needs a person or asks something outside your material, and anyone on your team can step into the chat from the dashboard.",
+        zh: "可以。顾客需要真人、或问到资料以外的问题时，TronSales 会转给团队；团队任何人都可以从后台接手对话。",
       },
     },
     {
@@ -370,16 +370,16 @@ export const faq = {
       id: "integrations",
       q: { en: "Can it connect to our calendar or CRM?", zh: "可以连接日历或 CRM 吗？" },
       a: {
-        en: "Often, yes. We first verify whether the tool offers a secure API, webhook or supported integration, then define what Wave AI may read or change.",
-        zh: "多数情况下可以。我们会先确认工具是否提供安全 API、Webhook 或受支持的整合方式，再定义 Wave AI 可以读取或修改的范围。",
+        en: "Often, yes. We first verify whether the tool offers a secure API, webhook or supported integration, then define what TronSales may read or change.",
+        zh: "多数情况下可以。我们会先确认工具是否提供安全 API、Webhook 或受支持的整合方式，再定义 TronSales 可以读取或修改的范围。",
       },
     },
     {
       id: "cost",
       q: { en: "How much does it cost?", zh: "费用是多少？" },
       a: {
-        en: "It depends on channels, conversation volume and integrations. Tell the Agent about your business first; the Wave AI team confirms any final quotation.",
-        zh: "费用取决于渠道、对话量和系统整合。先跟 Agent 说说你的生意，最终报价由 Wave AI 团队确认。",
+        en: "It depends on channels, conversation volume and integrations. Tell the Agent about your business first; the TronSales team confirms any final quotation.",
+        zh: "费用取决于渠道、对话量和系统整合。先跟 Agent 说说你的生意，最终报价由 TronSales 团队确认。",
       },
     },
   ],

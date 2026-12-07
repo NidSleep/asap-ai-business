@@ -30,13 +30,13 @@ export function Brand() {
   return (
     <a
       href="#top"
-      aria-label="Wave AI"
+      aria-label="TronSales"
       className="inline-flex items-center gap-2.5 font-display text-[20px] font-extrabold tracking-tight text-white"
     >
       <span className="grid size-8 place-items-center rounded-[10px] bg-white text-[#111113]">
         <WaveMark className="h-3.5 w-[18px]" />
       </span>
-      Wave AI
+      TronSales
     </a>
   );
 }
