@@ -16,7 +16,7 @@ import { ButtonLink } from "@/components/motion/button";
 import { DemoHint, DemoLink } from "@/components/site/demo-link";
 import { Brand, LangSwitch } from "@/components/site/header";
 import { HeroPhone } from "@/components/site/hero-phone";
-import { WaveMark } from "@/components/site/mark";
+import { TronMark } from "@/components/site/mark";
 import { Beat, EASE, usePlayback } from "@/components/site/playback";
 import {
   CONTACT,
@@ -268,7 +268,7 @@ export function Pain() {
 /* ---------------------------------------------------------------- levels */
 
 /**
- * The chat mock-up. Dark is reserved for Wave AI at work (levels 3–4, the
+ * The chat mock-up. Dark is reserved for TronSales at work (levels 3–4, the
  * hero phone); the problems and ordinary chatbots are drawn light. Contents
  * use theme tokens, so the `dark` class flips them.
  */
@@ -432,7 +432,7 @@ function ReportVisual() {
 
 /**
  * Levels 1–2 sit in a grey box ("typical chatbots") and 3–4 in a ink box
- * ("Wave AI"), so the reader sees at a glance which half is the product.
+ * ("TronSales"), so the reader sees at a glance which half is the product.
  * One indicator glides across both boxes; arrow keys move between all four.
  */
 function LevelPicker({ value, onChange }: { value: string; onChange: (key: string, tapped?: boolean) => void }) {
@@ -461,7 +461,7 @@ function LevelPicker({ value, onChange }: { value: string; onChange: (key: strin
           <p className={cn("flex items-center justify-center gap-2 px-3 pb-2 pt-1.5 text-[13px] font-semibold", g.ours ? "text-white" : "text-muted-foreground")}>
             {g.ours ? (
               <span className="grid size-6 place-items-center rounded-full bg-white">
-                <WaveMark className="h-[7px]" />
+                <TronMark className="w-[18px]" />
               </span>
             ) : null}
             {t(g.title)}
@@ -789,7 +789,7 @@ export function Finale() {
           <div className="flex flex-col gap-3 sm:items-end">
             <LangSwitch />
             <p>
-              © <CurrentYear /> Wave AI
+              © <CurrentYear /> TronSales
             </p>
           </div>
         </Shell>

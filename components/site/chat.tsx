@@ -12,7 +12,7 @@ import {
   MessageBubble,
   MessageBubbleContent,
 } from "@/components/agents/message-bubble";
-import { WaveMark } from "@/components/site/mark";
+import { TronMark } from "@/components/site/mark";
 import { chatUi, type Line } from "@/lib/content";
 import { useLang, type Copy } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -36,7 +36,7 @@ export function ChatHeader({
       )}
     >
       <span className="grid size-8 shrink-0 place-items-center rounded-full bg-white">
-        <WaveMark className="h-[9px]" />
+        <TronMark />
       </span>
       <div className="min-w-0 leading-tight">
         <p className="truncate text-[13px] font-semibold text-white">
@@ -120,7 +120,7 @@ export function WaveTyping() {
       <MessageContent>
         <MessageBubble variant="soft">
           <MessageBubbleContent className="px-3.5 py-2 text-muted-foreground">
-            <MessageTyping label="Wave AI is replying" />
+            <MessageTyping label="TronSales is replying" />
           </MessageBubbleContent>
         </MessageBubble>
       </MessageContent>

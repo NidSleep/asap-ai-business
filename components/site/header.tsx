@@ -4,7 +4,7 @@ import { ArrowUpRight, Languages, Menu, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { DemoLink } from "@/components/site/demo-link";
-import { WaveMark } from "@/components/site/mark";
+import Image from "next/image";
 import { demo, nav } from "@/lib/content";
 import { useLang, type Lang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -48,18 +48,17 @@ export function LangSwitch({ className }: { className?: string }) {
   );
 }
 
-export function Brand({ inverted = false }: { inverted?: boolean }) {
+export function Brand() {
   return (
-    <a
-      href="#top"
-      aria-label="Wave AI"
-      className={cn(
-        "inline-flex min-h-11 shrink-0 items-center gap-2.5 font-display text-[20px] font-extrabold tracking-tight",
-        inverted ? "text-white" : "text-ink",
-      )}
-    >
-      <WaveMark tone={inverted ? "dark" : "light"} className="h-[17px]" />
-      Wave AI
+    <a href="#top" aria-label="TronSales" className="inline-flex min-h-11 shrink-0 items-center">
+      <Image
+        src="/tronsales-light.png"
+        alt="tronsales.ai"
+        width={724}
+        height={160}
+        loading="eager"
+        className="h-auto w-[clamp(114px,calc(100vw-226px),174px)] md:max-lg:w-[144px]"
+      />
     </a>
   );
 }
@@ -155,7 +154,7 @@ export function Header() {
       >
         {t({ en: "Skip to main content", zh: "跳到主要内容" })}
       </a>
-      <div className="relative mx-auto flex h-16 max-w-[1200px] items-center gap-3 px-safe md:gap-8">
+      <div className="relative mx-auto flex h-16 max-w-[1200px] items-center gap-2 px-safe md:gap-3 lg:gap-8">
         <Brand />
         <nav aria-label="Primary" className="hidden items-center gap-1 md:flex lg:gap-3">
           {nav.map((item) => (
