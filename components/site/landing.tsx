@@ -1,4 +1,5 @@
 import { Header } from "@/components/site/header";
+import { WebChat } from "@/components/site/web-chat";
 
 import {
   Faq,
@@ -25,6 +26,7 @@ export default function Landing() {
         <Faq />
       </main>
       <Finale />
+      {process.env.TRON_WEB_WIDGET === "on" && <WebChat />}
     </>
   );
 }
