@@ -18,7 +18,7 @@ import {
   WaveLine,
   WaveTyping,
 } from "@/components/site/chat";
-import { WaveMark } from "@/components/site/mark";
+import { TronMark } from "@/components/site/mark";
 import { Phone } from "@/components/site/phone";
 import { chatUi, hero, phones, stories, type Story } from "@/lib/content";
 import { useLang, type Copy } from "@/lib/i18n";
@@ -65,8 +65,8 @@ function Island({ active, detail }: { active: boolean; detail: Copy }) {
     >
       <DynamicIslandView id="enquiry" className="px-4 py-2.5">
         <div className="flex items-center gap-2.5">
-          <span className="grid size-7 place-items-center rounded-full bg-wave">
-            <WaveMark className="h-2.5 w-3.5" />
+          <span className="grid size-7 place-items-center rounded-full bg-white">
+            <TronMark className="w-[21px]" />
           </span>
           <div className="whitespace-nowrap text-left leading-tight">
             <p className="text-[12px] font-semibold">{t(chatUi.newEnquiry)}</p>

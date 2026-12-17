@@ -1,10 +1,15 @@
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
-/** Typographic initial for compact slots; not a commissioned logo. */
-export function WaveMark({ className }: { className?: string }) {
+/** The adjacent copy already identifies TronSales to assistive technology. */
+export function TronMark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 18" aria-hidden="true" focusable="false" className={cn("h-[17px] w-[22px] shrink-0 overflow-visible", className)}>
-      <text x="12" y="15" textAnchor="middle" fill="currentColor" fontFamily="sans-serif" fontSize="18" fontWeight="600">T</text>
-    </svg>
+    <Image
+      src="/tronsales-mark.png"
+      alt=""
+      width={252}
+      height={184}
+      className={cn("h-auto w-6 shrink-0", className)}
+    />
   );
 }

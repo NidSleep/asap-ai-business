@@ -23,6 +23,7 @@ export const metadata: Metadata = {
     description:
       "An AI chatbot platform that answers customers from your own material, in their language, and hands your team a clear brief.",
     siteName: "TronSales",
+    images: [{ url: "https://asep-ai-business.vercel.app/tronsales-social.png", width: 1200, height: 630, alt: "TronSales" }],
     type: "website",
   },
 };

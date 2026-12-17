@@ -31,7 +31,7 @@ import {
 } from "@/components/site/chat";
 import { Brand } from "@/components/site/header";
 import { HeroPhones } from "@/components/site/hero-phones";
-import { WaveMark } from "@/components/site/mark";
+import { TronMark } from "@/components/site/mark";
 import {
   AGENT_URL,
   brief,
@@ -127,7 +127,7 @@ function Note({ copy }: { copy: Copy }) {
   const { t } = useLang();
   return (
     <p className="flex items-start gap-2 py-1 text-[12.5px] font-medium leading-snug text-wave">
-      <WaveMark className="mt-[1px] h-3 w-4" />
+      <TronMark className="mt-px w-5 rounded bg-white p-0.5" />
       {t(copy)}
     </p>
   );
@@ -239,7 +239,7 @@ function HandoffView() {
     title: t(row.title),
     description: t(row.description),
     meta: row.meta,
-    leading: <WaveMark className="h-3 w-4 text-wave" />,
+    leading: <TronMark className="w-6 rounded-md bg-white p-0.5" />,
     leftActions: [
       { id: "call", label: t(chatUi.call), icon: <PhoneIcon className="size-4" />, tone: "primary" as const },
     ],
@@ -253,8 +253,8 @@ function HandoffView() {
     <div className="flex flex-col gap-4">
       <Panel>
         <div className="flex items-center gap-2.5 border-b border-white/[0.06] px-5 py-4">
-          <span className="grid size-8 place-items-center rounded-full bg-wave text-white">
-            <WaveMark className="h-3 w-4" />
+          <span className="grid size-8 place-items-center rounded-full bg-white">
+            <TronMark />
           </span>
           <p className="text-[13px] font-semibold text-white">{t(brief.from)}</p>
           <span className="ml-auto text-[12px] tabular-nums text-muted-foreground">8:00 am</span>
@@ -368,7 +368,7 @@ export function Difference() {
           <div className="grid grid-cols-2 bg-white/[0.03] text-[13px] font-semibold">
             <p className="px-5 py-4 text-muted-foreground sm:px-8">{t(difference.typical)}</p>
             <p className="flex items-center gap-2 bg-wave-soft px-5 py-4 text-white sm:px-8">
-              <WaveMark className="h-3 w-4 text-wave" />
+              <TronMark className="w-6 rounded-md bg-white p-0.5" />
               TronSales
             </p>
           </div>
@@ -516,8 +516,8 @@ export function Finale() {
       <section className="relative overflow-hidden border-t border-white/[0.06] py-28 sm:py-36">
         <div aria-hidden="true" className="ridge pointer-events-none absolute inset-0" />
         <Shell className="relative flex flex-col items-center text-center">
-          <span className="grid size-14 place-items-center rounded-2xl bg-wave text-white shadow-[0_20px_60px_-10px_var(--wave)]">
-            <WaveMark className="h-5 w-7" />
+          <span className="grid size-14 place-items-center rounded-2xl bg-white shadow-[0_20px_60px_-10px_var(--wave)]">
+            <TronMark className="w-11" />
           </span>
           <H2 className="mt-8 max-w-[780px]">{t(finale.title)}</H2>
           <ButtonLink href={AGENT_URL} target="_blank" rel="noopener" size="lg" className="mt-10 text-[15px]">
