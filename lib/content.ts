@@ -19,8 +19,8 @@ export const hero = {
   title: { en: "Stop losing customers to slow replies.", zh: "别再因为回复慢​而流失客户。" },
   titleAccent: { en: "Your 24/7 AI sales team is ready.", zh: "你的全天候 AI 销售团队​已就绪。" },
   lede: {
-    en: "Wave AI replies to every customer within 30 seconds, follows up on the enquiries that went quiet, and keeps every customer record in your company, not in a salesperson’s phone.",
-    zh: "Wave AI 在 30 秒内回复每一位顾客，自动跟进没有下文的询问，并把每一条客户资料留在公司，而不是在销售的手机里。",
+    en: "TronSales replies to every customer within 30 seconds, follows up on the enquiries that went quiet, and keeps every customer record in your company, not in a salesperson’s phone.",
+    zh: "TronSales 在 30 秒内回复每一位顾客，自动跟进没有下文的询问，并把每一条客户资料留在公司，而不是在销售的手机里。",
   },
   secondary: { en: "See how it works", zh: "看看怎么运作" },
   trust: [
@@ -49,7 +49,7 @@ export const heroChat = {
 };
 
 export const chatUi = {
-  answeredBy: { en: "Answered by Wave AI", zh: "由 Wave AI 回复" },
+  answeredBy: { en: "Answered by TronSales", zh: "由 TronSales 回复" },
 };
 
 /* ----------------------------------------------------------------- pain */
@@ -86,8 +86,8 @@ export const pain = {
 export const how = {
   title: { en: "From AI customer service to AI sales manager", zh: "从 AI 客服，到 AI 销售经理" },
   lede: {
-    en: "Most chatbots stop at level 1: answering questions. Wave AI works all the way to level 4, moving every lead forward and showing you the whole sales picture.",
-    zh: "大部分聊天机器人停在第一层：回答问题。Wave AI 一路做到第四层：主动推进每一个商机，并让你看清整个销售过程。",
+    en: "Most chatbots stop at level 1: answering questions. TronSales works all the way to level 4, moving every lead forward and showing you the whole sales picture.",
+    zh: "大部分聊天机器人停在第一层：回答问题。TronSales 一路做到第四层：主动推进每一个商机，并让你看清整个销售过程。",
   },
   service: { en: "AI customer service", zh: "AI 客服" },
   serviceSub: { en: "answers questions", zh: "回答问题" },
@@ -225,54 +225,31 @@ export const proof = {
 
 export const pricing = {
   title: { en: "Choose how you want to start", zh: "选择适合你的​开始方式" },
-  draft: {
-    en: "Draft: prices and package contents to be confirmed.",
-    zh: "草稿：价格与套餐内容待确认。",
+  disclaimer: {
+    en: "These are reference prices. The actual plan and price will be confirmed during the demo based on your needs.",
+    zh: "以上是参考价格，实际方案和价格会在演示时根据您的需求确认。",
   },
-  perMonth: { en: "/ month", zh: "/ 月" },
   recommended: { en: "Most chosen", zh: "最多人选" },
   tiers: [
     {
       key: "diy",
-      name: { en: "DIY", zh: "DIY 版" },
-      pitch: { en: "Set it up yourself", zh: "自己动手设置" },
-      price: "RM ___",
-      fit: { en: "For teams who want to upload their material and configure it themselves.", zh: "适合想自己上传资料、自己设置的团队。" },
-      items: [
-        { en: "Full platform access", zh: "平台完整使用权限" },
-        { en: "Train the AI on your own material", zh: "用自己的资料训练 AI" },
-        { en: "Setup guides and templates", zh: "设置教程与模板" },
-        { en: "Chat support", zh: "在线支持" },
-      ],
+      name: { en: "Self-service (DIY)", zh: "自助版（DIY）" },
+      price: { en: "Approx. RM 500/month", zh: "约 RM 500/月" },
+      description: { en: "A basic AI employee with an included credit allowance.", zh: "基础 AI 员工，加上一定额度的积分" },
     },
     {
       key: "guided",
       name: { en: "Guided launch", zh: "指导启动版" },
-      pitch: { en: "We launch it with you", zh: "我们陪你一起上线" },
-      price: "RM ___",
-      fit: { en: "For businesses that want to go live fast, without figuring it out alone.", zh: "适合想快速上线、不想自己摸索的生意。" },
-      items: [
-        { en: "Everything in DIY", zh: "包含 DIY 版全部功能" },
-        { en: "We organise your material and train the AI", zh: "专人协助整理资料、训练 AI" },
-        { en: "Test conversations before launch", zh: "上线前测试对话" },
-        { en: "Tuning in the first month", zh: "上线后第一个月持续优化" },
-      ],
+      price: { en: "Approx. RM 6,000/year", zh: "约 RM 6,000/年" },
+      description: { en: "One-to-one expert help with setup, tuning and training.", zh: "专家一对一协助搭建、调试和培训" },
     },
     {
       key: "custom",
-      name: { en: "Custom", zh: "定制版" },
-      pitch: { en: "Built around your process", zh: "按你的流程定制" },
-      price: null,
-      fit: { en: "For teams with their own systems, sales process or reporting needs.", zh: "适合有自己系统、销售流程或报表需求的团队。" },
-      items: [
-        { en: "Everything in Guided launch", zh: "包含指导启动版全部功能" },
-        { en: "CRM and calendar integration (after we verify the API)", zh: "对接 CRM、日历等系统（确认接口后）" },
-        { en: "Custom sales flow and reports", zh: "定制销售流程与报表" },
-        { en: "A dedicated contact person", zh: "专属对接人" },
-      ],
+      name: { en: "Enterprise", zh: "企业定制版（Enterprise）" },
+      price: { en: "Contact us for a quote", zh: "按需报价" },
+      description: { en: "Multi-department collaboration, complex workflows and deep CRM integration.", zh: "多部门协同、复杂工作流、深度 CRM 整合" },
     },
   ],
-  quote: { en: "Contact us for a quote", zh: "联系我们报价" },
 };
 
 /* --------------------------------------------------------------- finale */

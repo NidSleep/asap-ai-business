@@ -15,14 +15,15 @@ const text = Instrument_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Wave AI — Your 24/7 AI Sales Team",
+  title: "TronSales — Your 24/7 AI Sales Team",
   description:
-    "Stop losing customers to slow replies. Wave AI replies within 30 seconds on WhatsApp, Telegram and your website, follows up automatically, and keeps customer data in your company.",
+    "Stop losing customers to slow replies. TronSales replies within 30 seconds on WhatsApp, Telegram and your website, follows up automatically, and keeps customer data in your company.",
   openGraph: {
-    title: "Wave AI — Stop losing customers to slow replies",
+    title: "TronSales — Stop losing customers to slow replies",
     description:
       "Your 24/7 AI sales team: 30-second replies, automatic follow-up, every channel in one inbox, and daily reports.",
-    siteName: "Wave AI",
+    siteName: "TronSales",
+    images: [{ url: "https://wave-ai-landing-gamma.vercel.app/tronsales-social.png", width: 1200, height: 630, alt: "TronSales" }],
     type: "website",
   },
 };

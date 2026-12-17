@@ -22,7 +22,7 @@ import { NumberTicker } from "@/components/motion/number-ticker";
 import { Tabs, TabsList, TabsTrigger } from "@/components/motion/tabs";
 import { Brand } from "@/components/site/header";
 import { HeroPhone } from "@/components/site/hero-phone";
-import { WaveMark } from "@/components/site/mark";
+import { TronMark } from "@/components/site/mark";
 import {
   DEMO_URL,
   demo,
@@ -380,7 +380,6 @@ export function Pricing() {
       <Shell>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <H2>{t(pricing.title)}</H2>
-          <Pending>{t(pricing.draft)}</Pending>
         </div>
         <div className="mt-14 grid gap-5 lg:grid-cols-3">
           {pricing.tiers.map((tier) => {
@@ -399,26 +398,8 @@ export function Pricing() {
                   </span>
                 ) : null}
                 <h3 className={cn("text-[22px] font-bold", featured ? "text-white" : "text-navy")}>{t(tier.name)}</h3>
-                <p className={cn("mt-1 text-[15px]", featured ? "text-white/70" : "text-muted-foreground")}>{t(tier.pitch)}</p>
-                <p className="mt-7 flex items-baseline gap-1.5">
-                  {tier.price ? (
-                    <>
-                      <span className={cn("font-display text-[40px] font-bold tracking-tight", featured ? "text-white" : "text-navy")}>{tier.price}</span>
-                      <span className={featured ? "text-white/60" : "text-muted-foreground"}>{t(pricing.perMonth)}</span>
-                    </>
-                  ) : (
-                    <span className="font-display text-[28px] font-bold leading-[1.4] tracking-tight text-navy">{t(pricing.quote)}</span>
-                  )}
-                </p>
-                <p className={cn("mt-3 text-[14.5px] leading-relaxed", featured ? "text-white/70" : "text-muted-foreground")}>{t(tier.fit)}</p>
-                <ul className="mt-7 grid gap-3">
-                  {tier.items.map((item) => (
-                    <li key={item.en} className="flex items-start gap-3 text-[15px]">
-                      <Check className={cn("mt-0.5 size-4 shrink-0", featured ? "text-green" : "text-green-ink")} strokeWidth={3} />
-                      {t(item)}
-                    </li>
-                  ))}
-                </ul>
+                <p className={cn("mt-7 font-display text-[32px] font-bold leading-[1.2] tracking-tight", featured ? "text-white" : "text-navy")}>{t(tier.price)}</p>
+                <p className={cn("mt-5 text-[15px] leading-relaxed", featured ? "text-white/75" : "text-muted-foreground")}>{t(tier.description)}</p>
                 <div className="mt-auto pt-9">
                   <ButtonLink
                     href={DEMO_URL}
@@ -435,6 +416,9 @@ export function Pricing() {
             );
           })}
         </div>
+        <p className="mx-auto mt-10 max-w-3xl text-center text-[14px] leading-relaxed text-muted-foreground">
+          {t(pricing.disclaimer)}
+        </p>
       </Shell>
     </section>
   );
@@ -451,8 +435,8 @@ export function Finale() {
           <div className="relative overflow-hidden rounded-[36px] bg-navy px-6 py-20 text-center sm:px-16">
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_80%_at_50%_120%,rgb(31_209_106/0.35),transparent_70%)]" />
             <div className="relative flex flex-col items-center">
-              <span className="grid size-14 place-items-center rounded-2xl bg-green text-navy">
-                <WaveMark className="h-5 w-7" />
+              <span className="grid size-14 place-items-center rounded-2xl bg-white">
+                <TronMark className="w-11" />
               </span>
               <h2 className="mt-8 max-w-[720px] break-keep font-display text-[clamp(30px,4.4vw,54px)] font-bold leading-[1.06] tracking-[-0.03em] text-balance text-white">
                 {t(finale.title)}
@@ -467,7 +451,7 @@ export function Finale() {
         <Shell className="flex flex-col gap-4 py-10 text-[14px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <Brand />
           <p>{t(finale.footer)}</p>
-          <p>© {new Date().getFullYear()} Wave AI</p>
+          <p>© {new Date().getFullYear()} TronSales</p>
         </Shell>
       </footer>
     </>
