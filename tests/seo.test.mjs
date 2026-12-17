@@ -1,0 +1,37 @@
+// Run after `npm run build`: node --test tests/seo.test.mjs
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync, existsSync} from 'node:fs';
+import {join} from 'node:path';
+const base = process.env.EXPORT_DIR ?? 'out';
+const read = file => readFileSync(join(base, file), 'utf8');
+const origin = 'https://tronsales.ai';
+const pages = [
+  ['en', 'index.html', '/', 'Stop losing customers', 'AI sales'],
+  ['zh-Hans', 'zh.html', '/zh', '别再因为回复慢', '销售'],
+];
+const attrs = (text,tag) => [...text.matchAll(new RegExp(`<${tag}\\b([^>]*)>`, 'gi'))].map(m =>
+  Object.fromEntries([...m[1].matchAll(/([\w-]+)="([^"]*)"/g)].map(x => [x[1].toLowerCase(),x[2]])));
+for (const [lang, file, path, headline, topic] of pages) {
+  test(`${path} is a real localized HTML page with its own canonical and reciprocal links`, () => {
+    assert.ok(existsSync(join(base,file)), `missing static ${file}`);
+    const html = read(file).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+    assert.equal(attrs(html,'html')[0].lang, lang);
+    const links=attrs(html,'link');
+    // Next emits a bare origin for root. Require absolute URLs and compare
+    // browser-parsed destinations, retaining path, query and fragment checks.
+    assert.deepEqual(links.filter(l=>l.rel==='canonical').map(l=>new URL(l.href).href),[origin+path]);
+    const alternates=links.filter(l=>l.rel==='alternate' && l.hreflang);
+    assert.equal(alternates.length,3);
+    assert.deepEqual(Object.fromEntries(alternates.map(l=>[l.hreflang,new URL(l.href).href])),{en:origin+'/', 'zh-Hans':origin+'/zh', 'x-default':origin+'/'});
+    const title = html.match(/<title>(.*?)<\/title>/i)?.[1] ?? '';
+    for (const keyword of ['TronSales','WhatsApp',topic]) assert.ok(title.toLowerCase().includes(keyword.toLowerCase()), title);
+    const h1=[...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)];
+    assert.equal(h1.length,1); assert.ok(h1[0][1].includes(headline));
+    const anchors=attrs(html,'a');
+    for(const [code,,target] of pages) assert.ok(anchors.some(a=>a.hreflang===code&&a.href===target),`missing ${code} language link`);
+    assert.ok(anchors.some(a=>a.href==='https://t.me/presale_copyabc_bot'));
+    for (const price of ['RM 500','RM 6,000']) assert.ok(html.includes(price));
+    assert.doesNotMatch(html, /wave-mind-landing\.vercel\.app|noindex|Wave AI/i);
+  });
+}

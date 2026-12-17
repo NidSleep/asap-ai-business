@@ -86,7 +86,7 @@ export function HeroPhone() {
   const c = heroChat;
 
   return (
-    <div ref={ref} className="relative mx-auto w-fit">
+    <div ref={ref} data-nosnippet="" className="relative mx-auto w-fit">
       <Phone time={c.time}>
         <ChatHeader compact business={c.business} channel={c.channel} />
         <div className="flex min-h-0 flex-1 flex-col justify-end gap-2 overflow-hidden px-3 pb-6 pt-3">

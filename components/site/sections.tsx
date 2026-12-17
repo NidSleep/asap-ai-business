@@ -611,7 +611,7 @@ export function Features() {
 export function Proof() {
   const { t } = useLang();
   return (
-    <section id="proof" className="py-24 sm:py-28">
+    <section id="proof" data-nosnippet="" className="py-24 sm:py-28">
       <Shell>
         <H2>{t(proof.title)}</H2>
         <p className="mt-4 max-w-[560px] text-[15px] leading-relaxed text-muted-foreground">{t(proof.note)}</p>

@@ -1,4 +1,5 @@
 import { Header } from "@/components/site/header";
+
 import {
   Faq,
   Features,
@@ -10,7 +11,7 @@ import {
   Proof,
 } from "@/components/site/sections";
 
-export default function Home() {
+export default function Landing() {
   return (
     <>
       <Header />

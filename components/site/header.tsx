@@ -6,13 +6,16 @@ import { useEffect, useRef, useState } from "react";
 import { DemoLink } from "@/components/site/demo-link";
 import Image from "next/image";
 import { demo, nav } from "@/lib/content";
-import { useLang, type Lang } from "@/lib/i18n";
+import { useLang } from "@/lib/i18n";
+import { locales } from "@/lib/locales";
 import { cn } from "@/lib/utils";
 
-const LANGS: { code: Lang; label: string; html: string }[] = [
-  { code: "en", label: "English", html: "en" },
-  { code: "zh", label: "中文", html: "zh-Hans" },
-];
+// Keep crawlable hrefs and retain the user's campaign and section on switch.
+function keepLocation(event: React.MouseEvent<HTMLAnchorElement>) {
+  const link = event.currentTarget;
+  link.search = window.location.search;
+  link.hash = window.location.hash;
+}
 
 /**
  * Language picker, the way Stripe, Notion and Intercom do it: small text,
@@ -21,27 +24,28 @@ const LANGS: { code: Lang; label: string; html: string }[] = [
  * option has a 44px tap area even though it reads as small text.
  */
 export function LangSwitch({ className }: { className?: string }) {
-  const { lang, setLang } = useLang();
+  const { lang } = useLang();
   return (
     <div role="group" aria-label="Language / 语言" className={cn("inline-flex items-center gap-1 text-[14px]", className)}>
       <Languages className="size-4 text-muted-foreground" aria-hidden="true" />
-      {LANGS.map((l, i) => (
-        <span key={l.code} className="inline-flex items-center gap-1">
+      {Object.entries(locales).map(([code, l], i) => (
+        <span key={code} className="inline-flex items-center gap-1">
           {i > 0 ? <span className="text-muted-foreground/50" aria-hidden="true">·</span> : null}
-          <button
-            type="button"
+          <a
+            href={l.path}
+            hrefLang={l.html}
             lang={l.html}
-            onClick={() => setLang(l.code)}
-            aria-pressed={lang === l.code}
+            onClick={keepLocation}
+            aria-current={lang === code ? "page" : undefined}
             className={cn(
               "inline-flex min-h-11 min-w-11 items-center justify-center px-1.5",
-              lang === l.code
+              lang === code
                 ? "font-semibold text-ink"
                 : "text-muted-foreground underline-offset-4 transition-colors hover:text-ink hover:underline",
             )}
           >
             {l.label}
-          </button>
+          </a>
         </span>
       ))}
     </div>
@@ -145,7 +149,8 @@ function MobileMenu() {
 }
 
 export function Header() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
+  const other = locales[lang === "en" ? "zh" : "en"];
   return (
     <header className="sticky top-0 z-50 border-b border-border/70 bg-white/80 backdrop-blur-xl">
       <a
@@ -164,6 +169,10 @@ export function Header() {
           ))}
         </nav>
         <div className="ml-auto flex items-center gap-1">
+          <a href={other.path} hrefLang={other.html} lang={other.html} onClick={keepLocation}
+            className="hidden min-h-11 items-center px-2 text-sm font-medium text-ink xl:inline-flex">
+            {other.label}
+          </a>
           {/* The one action that matters, on every screen size. 44px for touch, compact for a mouse. */}
           <DemoLink size="sm" className="h-11 whitespace-nowrap px-3.5 text-[13px] font-semibold pointer-fine:h-9 sm:px-4">
             {t(demo)}

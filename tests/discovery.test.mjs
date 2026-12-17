@@ -1,0 +1,31 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,existsSync} from 'node:fs';
+import {join} from 'node:path';
+const root=process.env.EXPORT_DIR ?? 'out';
+const origin='https://tronsales.ai';
+const targets=[`${origin}/`,`${origin}/zh`];
+function read(file) {
+  assert.ok(existsSync(join(root,file)), `missing ${file}`);
+  return readFileSync(join(root,file),'utf8');
+}
+
+test('robots allows the public site and identifies the production sitemap',()=>{
+  const txt=read('robots.txt');
+  assert.match(txt,/^User-agent: \*$/mi);
+  assert.match(txt,/^Allow: \/$/mi);
+  assert.doesNotMatch(txt,/^Disallow: \//mi);
+  assert.match(txt,/^Sitemap: https:\/\/tronsales\.ai\/sitemap\.xml$/mi);
+});
+
+test('sitemap contains the two actual canonicals only with reciprocal alternates',()=>{
+  const xml=read('sitemap.xml');
+  assert.match(xml,/xmlns:xhtml="http:\/\/www.w3.org\/1999\/xhtml"/);
+  assert.deepEqual([...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]),targets);
+  const entries=[...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)];
+  assert.equal(entries.length,2);
+  for(const [,entry] of entries) {
+    const links = Object.fromEntries([...entry.matchAll(/<xhtml:link[^>]*?hreflang="([^"]+)"[^>]*?href="([^"]+)"/gi)].map(m=>m.slice(1,3)));
+    assert.deepEqual(links, {en:targets[0], 'zh-Hans':targets[1], 'x-default':targets[0]});
+  }
+});

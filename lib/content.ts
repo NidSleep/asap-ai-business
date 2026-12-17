@@ -57,10 +57,10 @@ export const hero = {
   // Two roles, one line each, so a first-time reader can tell them apart.
   roles: [
     {
-      name: { en: "AI front-line salesperson", zh: "AI 前线员工" },
+      name: { en: "TronSales AI sales assistant", zh: "TronSales AI 销售助手" },
       does: {
-        en: "replies within 30 seconds, finds out what the customer needs, handles objections and follows up on days 1, 3, 5 and 7.",
-        zh: "30 秒内回复，识别客户需求、处理异议，并在第 1、3、5、7 天自动跟进。",
+        en: "answers WhatsApp enquiries, finds out what each customer needs and follows up when a conversation goes quiet.",
+        zh: "回复 WhatsApp 询问，了解顾客需要什么，对方暂时没回复时再跟进。",
       },
     },
     {
@@ -366,8 +366,24 @@ export const pricing = {
 /* ------------------------------------------------------------------ faq */
 
 export const faq = {
-  title: { en: "Questions businesses ask us", zh: "客户常问的问题" },
+  title: { en: "Questions about TronSales", zh: "关于 TronSales 的常见问题" },
   items: [
+    {
+      id: "sales-assistant",
+      q: { en: "How does the WhatsApp AI sales chatbot work?", zh: "WhatsApp AI 销售助手怎么跟进顾客？" },
+      a: {
+        en: "If a customer asks about a price, TronSales can answer from your price list, ask what they need and suggest a next step, such as booking a consultation. Your team can take over for a custom quote.",
+        zh: "顾客问价时，TronSales 可以按你的价目表回答，接着了解对方的需求，再建议下一步，例如预约咨询。需要特别报价时，可交给你的团队接手。",
+      },
+    },
+    {
+      id: "plan-choice",
+      q: { en: "What does TronSales cost in Malaysia?", zh: "TronSales 在马来西亚怎么收费？" },
+      a: {
+        en: `DIY is ${pricing.tiers[0].price} per month for teams that set it up themselves. Guided Launch is ${pricing.tiers[1].price} per year and includes setup, testing and training. Enterprise is quoted separately. These are reference prices; our team confirms the final quote.`,
+        zh: `自助版参考价每月 ${pricing.tiers[0].price}，适合自己设置的团队。指导启动版每年 ${pricing.tiers[1].price}，包括搭建、测试和培训。企业定制版另行报价，实际费用以团队确认的报价为准。`,
+      },
+    },
     {
       id: "replace",
       q: { en: "Will AI replace my sales team?", zh: "AI 会取代我的销售团队吗？" },
@@ -388,16 +404,16 @@ export const faq = {
       id: "whatsapp",
       q: { en: "Can it connect to our existing WhatsApp?", zh: "可以对接我们现有的 WhatsApp 吗？" },
       a: {
-        en: "Yes. It connects to the WhatsApp Business API and other major social platforms.",
-        zh: "完全可以，无缝对接 WhatsApp Business API 以及其他主流社交平台。",
+        en: "TronSales uses the WhatsApp Business API. Tell us how you use your number today so the team can check the setup and confirm what needs to change before you connect it.",
+        zh: "TronSales 通过 WhatsApp Business API 对接。先告诉我们你现在怎么用这个号码，团队会核实能否沿用，以及接入前需要做哪些调整。",
       },
     },
     {
       id: "material",
       q: { en: "What do you need from us to set it up?", zh: "设置需要我们提供什么资料？" },
       a: {
-        en: "Real past sales chats (to learn your best salespeople’s wording), product PDFs, your website, and your refund and after-sales SOP.",
-        zh: "历史真实销售聊天记录（用来提取销冠话术）、产品 PDF 介绍手册、公司官方网站链接，以及退款与售后 SOP。",
+        en: "Start with your website, product information, approved prices, common questions and aftercare policies. If you share example conversations, remove personal details first. Never send passwords or verification codes.",
+        zh: "先准备官网、产品资料、确认过的价格、常见问题和售后政策。如果提供对话示例，请先去掉顾客的个人资料。不要发送密码或验证码。",
       },
     },
   ],
