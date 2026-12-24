@@ -20,7 +20,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://connect.facebook.net/en_US/fbevents.js https://connect.facebook.net/signals/config/; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.facebook.com/tr https://www.facebook.com/tr/; media-src 'self'; connect-src 'self' https://www.facebook.com/tr https://www.facebook.com/tr/; frame-ancestors 'none'; base-uri 'self'; form-action 'none'"
         }
       ]
     },

@@ -30,7 +30,20 @@ for (const [lang, file, path, headline, topic] of pages) {
     assert.equal(h1.length,1); assert.ok(h1[0][1].includes(headline));
     const anchors=attrs(html,'a');
     for(const [code,,target] of pages) assert.ok(anchors.some(a=>a.hreflang===code&&a.href===target),`missing ${code} language link`);
-    assert.ok(anchors.some(a=>a.href==='https://t.me/presale_copyabc_bot'));
+    const book = anchors.filter(a=>a.href?.startsWith('https://wa.me/'));
+    assert.equal(book.length,6,'header, hero, three plans, final CTA must all reach WhatsApp');
+    assert.equal(new Set(book.map(a=>new URL(a.href).pathname)).size,1);
+    for (const a of book) {
+      const u=new URL(a.href);
+      assert.ok(/^\/601\d{8,9}$/.test(u.pathname));
+      if(process.env.NEXT_PUBLIC_TRONSALES_WHATSAPP) assert.ok(u.pathname==='/'+process.env.NEXT_PUBLIC_TRONSALES_WHATSAPP);
+      assert.deepEqual([...u.searchParams.keys()], ['text']);
+      const message=u.searchParams.get('text');
+      assert.ok(message.includes('TronSales') && message.includes(lang==='en'?'website':'官网'));
+      assert.ok(!/https?:|@|\d{6}|fbclid|utm_/i.test(message));
+      assert.ok(a.target==='_blank' && a.rel.includes('noreferrer'));
+    }
+    assert.ok(!/t\.me\/|presale_copyabc_bot|telegram/i.test(html));
     for (const price of ['RM 500','RM 6,000']) assert.ok(html.includes(price));
     assert.doesNotMatch(html, /wave-mind-landing\.vercel\.app|noindex|Wave AI/i);
   });

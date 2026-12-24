@@ -1,42 +1,52 @@
+import { guidePath, guides, type Topic } from "./guides";
 import type { Metadata } from "next";
 import { locales, type Lang } from "./locales";
 
 export const origin = "https://tronsales.ai";
 export const urls = { en: origin + locales.en.path, zh: origin + locales.zh.path };
-export const languages = { en: urls.en, "zh-Hans": urls.zh, "x-default": urls.en };
 
 const copy = {
   en: {
     title: "TronSales | WhatsApp AI Sales Chatbot for Malaysia",
-    description: "See how TronSales helps Malaysian teams answer WhatsApp, Instagram and Messenger enquiries, follow up with leads and book appointments. Compare plans in RM.",
+    description: "TronSales helps Malaysian teams answer WhatsApp sales questions, qualify enquiries and arrange demos. Compare DIY and Guided Launch pricing and check number setup.",
   },
   zh: {
     title: "TronSales｜马来西亚 WhatsApp AI 销售助手与客户跟进",
-    description: "TronSales 帮助马来西亚企业回复 WhatsApp、Instagram 和 Messenger 询问，跟进有意向的顾客、安排预约。查看中英文对话示例、马币参考价格，预约产品演示。",
+    description: "TronSales 帮助马来西亚企业回复 WhatsApp 咨询、了解顾客需求并安排演示。查看中英文对话示例、自助版与指导启动版参考价格，了解现有号码如何接入。",
   },
 };
 
-export function pageMetadata(lang: Lang): Metadata {
-  const url = urls[lang];
+export function pagePaths(topic?: Topic) {
+  const en = topic ? origin + guidePath("en", topic) : urls.en;
+  const zh = topic ? origin + guidePath("zh", topic) : urls.zh;
+  return { en, zh, alternates: { en, "zh-Hans": zh, "x-default": en } };
+}
+
+export function pageMetadata(lang: Lang, topic?: Topic): Metadata {
+  const paths = pagePaths(topic);
+  const url = paths[lang];
+  const { title, description } = topic ? guides[topic][lang] : copy[lang];
   const image = { url: `${origin}/tronsales-social.png`, width: 1200, height: 630, alt: "TronSales" };
   return {
     metadataBase: new URL(origin),
-    ...copy[lang],
-    alternates: { canonical: url, languages },
+    title, description,
+    alternates: { canonical: url, languages: paths.alternates },
     robots: { index: true, follow: true, "max-image-preview": "large" },
     openGraph: {
-      ...copy[lang], url, siteName: "TronSales", type: "website",
+      title, description, url, siteName: "TronSales", type: "website",
       locale: locales[lang].og, alternateLocale: locales[lang === "en" ? "zh" : "en"].og,
       images: [image],
     },
-    twitter: { ...copy[lang], card: "summary_large_image", images: [image] },
+    twitter: { title, description, card: "summary_large_image", images: [image] },
   };
 }
 
 // Keep stable, domain-based identifiers across both public language versions.
 // Plans are indicative only; do not claim ratings, guaranteed results or offers.
-export function searchGraph(lang: Lang) {
-  const url = urls[lang];
+export function searchGraph(lang: Lang, topic?: Topic) {
+  const url = pagePaths(topic)[lang];
+  const info = topic ? guides[topic][lang] : copy[lang];
+  const breadcrumb = { "@id": `${url}#breadcrumb` };
   const organization = { "@id": `${origin}/#organization` };
   const website = { "@id": `${origin}/#website` };
   const service = { "@id": `${origin}/#sales-assistant` };
@@ -59,9 +69,17 @@ export function searchGraph(lang: Lang) {
       },
       {
         "@type": "WebPage", "@id": `${url}#webpage`, url,
-        name: copy[lang].title, description: copy[lang].description,
-        inLanguage: locales[lang].html, isPartOf: website, mainEntity: service,
+        name: info.title, description: info.description,
+        inLanguage: locales[lang].html, isPartOf: website,
+        ...(topic ? { breadcrumb, about: topic === "privacy" ? website : service } : { mainEntity: service }),
       },
+      ...(topic ? [{
+        "@type": "BreadcrumbList", ...breadcrumb,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "TronSales", item: urls[lang] },
+          { "@type": "ListItem", position: 2, name: guides[topic][lang].label, item: url },
+        ],
+      }] : []),
     ],
   };
 }

@@ -687,6 +687,7 @@ export function Pricing() {
                 </ul>
                 <div className="mt-auto pt-9">
                   <DemoLink
+                    intent={tier.key}
                     size="lg"
                     variant={featured ? "primary" : "outline"}
                     className={cn("w-full font-semibold", !featured && "border-ink/15 text-ink")}
@@ -743,7 +744,7 @@ function CurrentYear() {
 
 /* ---------------------------------------------------------------- finale */
 
-export function Finale() {
+export function Finale({ links }: { links: ReactNode }) {
   const { t } = useLang();
   return (
     <>
@@ -766,6 +767,7 @@ export function Finale() {
           <div className="flex flex-col gap-3">
             <Brand />
             <p>{t(finale.footer)}</p>
+            {links}
             {/* Shown only once the client supplies real details (lib/content.ts CONTACT). */}
             {CONTACT.whatsapp || CONTACT.email || CONTACT.company ? (
               <address className="flex flex-col gap-1 not-italic">

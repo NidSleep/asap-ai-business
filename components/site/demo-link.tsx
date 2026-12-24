@@ -2,11 +2,12 @@
 
 import type { ComponentProps, ReactNode } from "react";
 import { ButtonLink } from "@/components/motion/button";
-import { DEMO, demoVia } from "@/lib/content";
+import { whatsappLink, demoVia, type DemoIntent } from "@/lib/content";
 import { useLang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 type Props = Omit<ComponentProps<typeof ButtonLink>, "href" | "target" | "rel" | "children"> & {
+  intent?: DemoIntent;
   children: ReactNode;
 };
 
@@ -15,12 +16,12 @@ type Props = Omit<ComponentProps<typeof ButtonLink>, "href" | "target" | "rel" |
  * tab and tells screen-reader users where they are going, since the visible
  * label alone does not say.
  */
-export function DemoLink({ children, ...rest }: Props) {
-  const { t } = useLang();
+export function DemoLink({ children, intent = "demo", ...rest }: Props) {
+  const { t, lang } = useLang();
   return (
-    <ButtonLink href={DEMO.url} target="_blank" rel="noopener noreferrer" {...rest}>
+    <ButtonLink data-wa-intent={intent} href={whatsappLink(lang, intent)} target="_blank" rel="noopener noreferrer" {...rest}>
       {children}
-      <span className="sr-only"> {t(demoVia[DEMO.via].sr)}</span>
+      <span className="sr-only"> {t(demoVia.sr)}</span>
     </ButtonLink>
   );
 }
@@ -28,5 +29,5 @@ export function DemoLink({ children, ...rest }: Props) {
 /** One quiet line under the main buttons saying where they lead. */
 export function DemoHint({ className }: { className?: string }) {
   const { t } = useLang();
-  return <p className={cn("text-[13px] text-muted-foreground", className)}>{t(demoVia[DEMO.via].hint)}</p>;
+  return <p className={cn("text-[13px] text-muted-foreground", className)}>{t(demoVia.hint)}</p>;
 }

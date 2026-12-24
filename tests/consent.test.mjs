@@ -1,0 +1,40 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {existsSync,readFileSync} from 'node:fs';
+const load=async()=>{
+  assert.ok(existsSync('lib/measurement.mjs'),'missing consent-gated measurement');
+  return import('../lib/measurement.mjs');
+};
+const id='123456789012345';
+const url='https://tronsales.ai/';
+test('only a configured production URL with an affirmative choice can load Meta',async()=>{
+  const {canMeasure}=await load();
+  for(const choice of ['no',null,'yesplease',undefined])assert.equal(canMeasure(id,choice,url,''),false);
+  for(const invalid of ['',undefined,'123a',id+' '])assert.equal(canMeasure(invalid,'yes',url,''),false);
+  for(const unsafe of ['https://preview.vercel.app/',url+'privacy',url+'zh/privacy',url+'?email=person',url+'?utm_source=person%40example.org',url+'#secret',url+'staff'])assert.equal(canMeasure(id,'yes',unsafe,''),false);
+  assert.equal(canMeasure(id,'yes',url,'https://another.test/?name=private'),false);
+  for(const safe of [url,url+'zh',url+'zh/pricing',url+'whatsapp-setup',url+'?utm_source=facebook&fbclid=ABC_123#faq'])assert.equal(canMeasure(id,'yes',safe,''),true);
+});
+test('consented manual events only: one view and a custom outbound click, never a lead',async()=>{
+  const {createMeter}=await load();
+  const events=[];let loads=0;
+  const meter=createMeter(id,()=>{loads++;return (...args)=>events.push(args)});
+  meter.sync('no',url,'');meter.click('no',url,'','demo');assert.equal(loads,0);
+  meter.sync('yes',url,'');meter.sync('yes',url,'');assert.equal(loads,1);
+  meter.click('yes',url,'','enterprise');meter.click('yes',url,'','not-an-intent');
+  meter.click('yes',url+'?private=true','','demo');meter.click('no',url,'','demo');
+  meter.sync('no',url,'');meter.click('no',url,'','demo');
+  assert.deepEqual(events,[['set','autoConfig',false,id],['init',id],['trackSingle',id,'PageView'],
+    ['trackSingleCustom',id,'WhatsAppClick',{intent:'enterprise'}],['consent','revoke']]);
+});
+test('SDK restricted to the Meta host and collector, no unconditional noscript beacon',()=>{
+  const h=JSON.parse(readFileSync('vercel.json','utf8')).headers[0].headers;
+  const policy=h.find(x=>x.key==='Content-Security-Policy').value;
+  assert.ok(policy.split(';').find(d=>d.includes('script-src')).includes('https://connect.facebook.net'));
+  for (const kind of ['connect-src','img-src']) assert.ok(policy.split(';').find(d=>d.includes(kind)).includes('https://www.facebook.com/tr'));
+  assert.ok(!policy.includes('*.facebook'));
+  for(const file of ['index.html','zh.html','privacy.html','zh/privacy.html']){
+    const html=readFileSync((process.env.EXPORT_DIR || 'out')+'/'+file,'utf8');
+    assert.ok(!/<(?:img|script|link)[^>]+(?:src|href)="https:\/\/(?:www\.facebook\.com|connect\.facebook\.net)/i.test(html));
+  }
+});

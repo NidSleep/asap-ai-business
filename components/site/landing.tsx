@@ -11,7 +11,7 @@ import {
   Proof,
 } from "@/components/site/sections";
 
-export default function Landing() {
+export default function Landing({ links }: { links: React.ReactNode }) {
   return (
     <>
       <Header />
@@ -24,7 +24,7 @@ export default function Landing() {
         <Pricing />
         <Faq />
       </main>
-      <Finale />
+      <Finale links={links} />
     </>
   );
 }

@@ -1,3 +1,5 @@
+import { Measurement } from "@/components/site/measurement";
+import type { Topic } from "@/lib/guides";
 import type { Viewport } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
@@ -27,12 +29,17 @@ export function SiteRoot({ children, lang }: { children: ReactNode; lang: Lang }
   return (
     <html lang={locales[lang].html} className={`${display.variable} ${text.variable} ${chinese.variable} antialiased`}>
       <body className="min-h-dvh">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(searchGraph(lang)).replace(/</g, "\\u003c") }}
-        />
         <LangProvider lang={lang}>{children}</LangProvider>
+        <Measurement lang={lang} />
       </body>
     </html>
+  );
+}
+export function Schema({ lang, topic }: { lang: Lang; topic?: Topic }) {
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(searchGraph(lang, topic)).replace(/</g, "\\u003c") }}
+    />
   );
 }

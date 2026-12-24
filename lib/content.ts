@@ -1,32 +1,39 @@
 import type { Copy } from "@/lib/i18n";
 
-/**
- * Where every "Book a demo" button goes. The client's plan is a Calendly page
- * that books a Zoom demo; until that link exists it is the Telegram Agent.
- * Change `via` with the URL and every button's hint and screen-reader text
- * follows, so the page never promises one place and opens another.
- */
-type DemoChannel = "telegram" | "calendly" | "whatsapp";
-export const DEMO: { url: string; via: DemoChannel } = {
-  url: "https://t.me/presale_copyabc_bot",
-  via: "telegram",
+// Public business destination only. Never use a provider account or phone ID.
+const businessNumber = process.env.NEXT_PUBLIC_TRONSALES_WHATSAPP ?? "";
+const messages = {
+  privacy: {
+    en: "Hi, I came from the TronSales website. I have a privacy question.",
+    zh: "你好，我从 TronSales 官网过来，想咨询隐私问题。",
+  },
+  demo: {
+    en: "Hi, I came from the TronSales website. Could we arrange a demo?",
+    zh: "你好，我从 TronSales 官网过来，想预约演示。",
+  },
+  diy: {
+    en: "Hi, I saw the DIY plan on the TronSales website. What do I need to get started?",
+    zh: "你好，我在 TronSales 官网看到了自助版，想了解怎么开始。",
+  },
+  guided: {
+    en: "Hi, I came from the TronSales website. Could I book a Guided Launch demo?",
+    zh: "你好，我从 TronSales 官网过来，想预约指导启动版的演示。",
+  },
+  enterprise: {
+    en: "Hi, I saw Enterprise on the TronSales website. Could we discuss a custom quote?",
+    zh: "你好，我在 TronSales 官网看到了企业定制版，想咨询报价。",
+  },
 };
-export const DEMO_URL = DEMO.url;
-
-/** Short, visible note under the main buttons, and the new-tab warning for screen readers. */
-export const demoVia: Record<DemoChannel, { hint: Copy; sr: Copy }> = {
-  telegram: {
-    hint: { en: "Opens a chat with our team on Telegram", zh: "将在 Telegram 打开，与我们的团队对话" },
-    sr: { en: "(opens Telegram in a new tab)", zh: "（在新分页打开 Telegram）" },
-  },
-  calendly: {
-    hint: { en: "Pick a time for a short Zoom demo", zh: "选择时间，预约简短的 Zoom 演示" },
-    sr: { en: "(opens the booking page in a new tab)", zh: "（在新分页打开预约页面）" },
-  },
-  whatsapp: {
-    hint: { en: "Opens a chat with our team on WhatsApp", zh: "将在 WhatsApp 打开，与我们的团队对话" },
-    sr: { en: "(opens WhatsApp in a new tab)", zh: "（在新分页打开 WhatsApp）" },
-  },
+export type DemoIntent = keyof typeof messages;
+export function whatsappLink(lang: keyof Copy, intent: DemoIntent = "demo") {
+  if (!/^601\d{8,9}$/.test(businessNumber)) {
+    throw new Error("Set NEXT_PUBLIC_TRONSALES_WHATSAPP to the approved Malaysian business number (international digits only).");
+  }
+  return `https://wa.me/${businessNumber}?text=${encodeURIComponent(messages[intent][lang])}`;
+}
+export const demoVia = {
+  hint: { en: "Opens WhatsApp. Review the message before you send it.", zh: "在 WhatsApp 打开，确认内容后再发送。" },
+  sr: { en: "(opens WhatsApp in a new tab)", zh: "（在新分页打开 WhatsApp）" },
 };
 
 /**
@@ -315,7 +322,7 @@ export const pricing = {
   recommended: { en: "Recommended", zh: "推荐" },
   tiers: [
     {
-      key: "diy",
+      key: "diy" as const,
       name: { en: "DIY", zh: "自助版" },
       pitch: { en: "Set it up yourself", zh: "自己动手设置" },
       price: "RM 500",
@@ -329,7 +336,7 @@ export const pricing = {
       cta: { en: "Ask about DIY", zh: "咨询自助版" },
     },
     {
-      key: "guided",
+      key: "guided" as const,
       name: { en: "Guided Launch", zh: "指导启动版" },
       pitch: { en: "Our experts launch it with you", zh: "专家陪你一起上线" },
       price: "RM 6,000",
@@ -345,7 +352,7 @@ export const pricing = {
       cta: { en: "Book a demo", zh: "预约演示" },
     },
     {
-      key: "enterprise",
+      key: "enterprise" as const,
       name: { en: "Enterprise", zh: "企业定制版" },
       pitch: { en: "Built around your organisation", zh: "按你的企业定制" },
       price: null,
