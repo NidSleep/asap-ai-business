@@ -20,6 +20,7 @@ import { TronMark } from "@/components/site/mark";
 import { Beat, EASE, usePlayback } from "@/components/site/playback";
 import {
   CONTACT,
+  demoVia,
   whatsappLink,
   demo,
   faq,
@@ -781,6 +782,7 @@ export function Finale({ links }: { links: ReactNode }) {
                     rel="noopener noreferrer"
                   >
                     WhatsApp {CONTACT.whatsapp}
+                    <span className="sr-only"> {t(demoVia.sr)}</span>
                   </a>
                 ) : null}
                 {CONTACT.email ? (

@@ -17,9 +17,10 @@ const copy = {
   },
 };
 
+// Describes the actual social image (logo mark and wordmark), not the product.
 const imageAlt = {
-  en: "TronSales: WhatsApp AI sales assistant for Malaysian businesses",
-  zh: "TronSales：为马来西亚企业打造的 WhatsApp AI 销售助手",
+  en: "TronSales logo and tronsales.ai wordmark",
+  zh: "TronSales 标志与 tronsales.ai 字样",
 };
 // Matches visible copy (hero and footer); no ratings, outcomes or customer counts.
 const about = {

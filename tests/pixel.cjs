@@ -37,7 +37,7 @@ async function run(){
  await load('');await p.waitForFunction(()=>window.fbq?.queue?.some(x=>x[2]==='PageView'),null,{timeout:12000});
  await p.evaluate(()=>{window.__failWrites=true;});
  await choose('settings');await choose('no');
- assert.equal(await p.locator('[role="status"]').count(),1,'unsaved decline not explained');
+ assert.match(await p.locator('[role="status"]').innerText(),/could not save|无法保存/,'unsaved decline not explained');
  const revoked=(await read()).length;assert.equal((await read()).at(-1)[1],'revoke');
  await p.evaluate(()=>{dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));dispatchEvent(new StorageEvent('storage',{key:null}));});
  await p.waitForTimeout(200);await click();
@@ -50,4 +50,4 @@ async function run(){
  console.log(lang,'pass: opt in / decline / view / click / withdraw across tabs / unsafe URL / privacy / no real network');await ctx.close();
  }}finally{await browser.close()}
 }
-run().catch(e=>{console.error(e.message.replace(/\d{8,}/g,'[masked]').slice(0,400));process.exitCode=1});
+run().catch(e=>{const at=(e.stack||'').split('\n').find(l=>l.includes('pixel.cjs'))||'';console.error(e.message.replace(/\d{8,}/g,'[masked]').slice(0,400),at.trim());process.exitCode=1});

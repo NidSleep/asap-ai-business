@@ -40,6 +40,10 @@ test('an unsaved decline beats an older stored yes until a later write succeeds'
   assert.equal(choice.write('yes'),true);assert.equal(choice.read(),'yes','retry can re-authorise once saved');
   assert.equal(choice.write('no'),true);assert.equal(choice.read(),'no');
   data.set('k','yes');assert.equal(choice.read(),'yes','a saved choice from another tab is honoured when nothing is pending');
+  const kept=new Map([['k','no']]);let off=false;
+  const s2={getItem:k=>kept.get(k)??null,setItem:(k,v)=>{if(off)throw new Error('quota');kept.set(k,v)},removeItem:k=>{if(off)throw new Error('quota');kept.delete(k)}};
+  const c2=createChoice(()=>s2,'k');off=true;
+  assert.equal(c2.write('yes'),false);assert.equal(kept.get('k'),'no','a failed allow must not erase a saved decline');
   const broken=createChoice(()=>{throw new Error('blocked')},'k');
   assert.equal(broken.read(),'no');assert.equal(broken.write('yes'),false);assert.equal(broken.read(),'no');
 });

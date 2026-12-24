@@ -35,7 +35,7 @@ for(const [file,path,lang] of [['index.html','','en'],['zh.html','zh','zh-Hans']
     assert.equal(meta['og:image'],site+'tronsales-social.png');
     assert.equal(meta['twitter:image'],meta['og:image']);
     assert.equal(meta['twitter:card'],'summary_large_image');
-    assert.ok(meta['og:image:alt'].length>20&&meta['og:image:alt'].includes('WhatsApp'),'describe the preview image');
+    assert.ok(meta['og:image:alt'].includes('tronsales.ai')&&meta['og:image:alt']!=='TronSales','describe the preview image');
     assert.ok(meta.robots.includes('index, follow'));
     const visible=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'');
     assert.match(visible,/data-nosnippet/);

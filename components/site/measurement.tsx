@@ -81,18 +81,20 @@ export function Measurement({ lang }: { lang: Lang }) {
     const saved = stored.write(value ?? "no");
     sync(choice());
     setBlocked(!saved);
-    if (saved) setOpen(false);
+    // A decline always closes the panel (measurement is already off); an allow that
+    // could not be saved stays open so the visitor sees why nothing changed.
+    if (saved || value !== "yes") setOpen(false);
   }
   const btn = "min-h-11 flex-1 rounded-xl border border-brand-strong px-3 text-sm font-semibold text-brand-strong hover:underline active:scale-[0.98] focus-visible:outline-2";
   return (
     <div className="mx-auto max-w-6xl px-safe pb-6 text-sm text-ink" data-nosnippet>
+      <p role="status" className={blocked ? "mb-2" : "sr-only"}>{blocked ? (cn ? "浏览器无法保存选择，本页不会继续统计。" : "Your browser could not save this choice. Measurement is off on this page.") : ""}</p>
       <button type="button" data-measure="settings" className="min-h-11 font-semibold underline underline-offset-4" aria-expanded={open} onClick={() => setOpen(!open)}>{cn ? "Cookie 设置" : "Cookie settings"}</button>
       {open && (
         <aside aria-label={cn ? "广告衡量" : "Ad measurement"} className="fixed inset-x-4 bottom-4 z-50 ml-auto max-h-[70dvh] max-w-sm overflow-auto rounded-2xl border border-border bg-white p-4 shadow-lg">
           <p className="text-pretty">{cn ? "允许 Meta Pixel 使用 Cookie 统计页面浏览和 WhatsApp 点击？拒绝也可以预约。" : "Allow Meta Pixel cookies to measure page views and WhatsApp clicks? You can book either way."}{" "}
             <a className="text-brand-strong underline" href={guidePath(lang, "privacy")}>{cn ? "隐私说明" : "Privacy"}</a>
           </p>
-          {blocked && <p role="status">{cn ? "浏览器无法保存选择，本页不会继续统计。" : "Your browser could not save this choice. Measurement is off on this page."}</p>}
           <div className="mt-3 flex gap-3">
             <button className={btn} type="button" data-measure="no" onClick={() => choose("no")}>{cn ? "拒绝" : "Decline"}</button>
             <button className={btn} type="button" data-measure="yes" onClick={() => choose("yes")}>{cn ? "同意" : "Allow"}</button>
