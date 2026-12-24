@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { createMeter, validId } from "@/lib/measurement.mjs";
+import { createChoice, createMeter, validId } from "@/lib/measurement.mjs";
 import { guidePath } from "@/lib/guides";
 import type { Lang } from "@/lib/locales";
 
@@ -34,13 +34,8 @@ function install() {
 }
 
 const meter = createMeter(id, install);
-function choice(): Choice {
-  try {
-    const saved = localStorage.getItem(key);
-    if (saved === "yes" || saved === "no") return saved;
-    return null;
-  } catch { return "no"; }
-}
+const stored = createChoice(() => localStorage, key);
+const choice = (): Choice => stored.read();
 
 function sync(value: Choice) {
   try {
@@ -83,16 +78,10 @@ export function Measurement({ lang }: { lang: Lang }) {
   }, []);
   if (!validId(id) || !available) return null;
   function choose(value: Choice) {
-    try {
-      localStorage.setItem(key, value ?? "no");
-      setBlocked(false);
-    } catch {
-      sync("no");
-      setBlocked(true);
-      return;
-    }
+    const saved = stored.write(value ?? "no");
     sync(choice());
-    setOpen(false);
+    setBlocked(!saved);
+    if (saved) setOpen(false);
   }
   const btn = "min-h-11 flex-1 rounded-xl border border-brand-strong px-3 text-sm font-semibold text-brand-strong hover:underline active:scale-[0.98] focus-visible:outline-2";
   return (
@@ -105,7 +94,7 @@ export function Measurement({ lang }: { lang: Lang }) {
           </p>
           {blocked && <p role="status">{cn ? "浏览器无法保存选择，本页不会继续统计。" : "Your browser could not save this choice. Measurement is off on this page."}</p>}
           <div className="mt-3 flex gap-3">
-            <button className={btn} type="button" data-measure="no" onClick={() => blocked ? setOpen(false) : choose("no")}>{cn ? "拒绝" : "Decline"}</button>
+            <button className={btn} type="button" data-measure="no" onClick={() => choose("no")}>{cn ? "拒绝" : "Decline"}</button>
             <button className={btn} type="button" data-measure="yes" onClick={() => choose("yes")}>{cn ? "同意" : "Allow"}</button>
           </div>
         </aside>

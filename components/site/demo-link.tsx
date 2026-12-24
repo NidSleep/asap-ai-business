@@ -14,12 +14,13 @@ type Props = Omit<ComponentProps<typeof ButtonLink>, "href" | "target" | "rel" |
 /**
  * Every "Book a demo" style button. Opens the current demo channel in a new
  * tab and tells screen-reader users where they are going, since the visible
- * label alone does not say.
+ * label alone does not say. Caller props are spread first so they can never
+ * replace the destination, intent label, target or rel.
  */
 export function DemoLink({ children, intent = "demo", ...rest }: Props) {
   const { t, lang } = useLang();
   return (
-    <ButtonLink data-wa-intent={intent} href={whatsappLink(lang, intent)} target="_blank" rel="noopener noreferrer" {...rest}>
+    <ButtonLink {...rest} data-wa-intent={intent} href={whatsappLink(lang, intent)} target="_blank" rel="noopener noreferrer">
       {children}
       <span className="sr-only"> {t(demoVia.sr)}</span>
     </ButtonLink>

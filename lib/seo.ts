@@ -1,6 +1,7 @@
 import { guidePath, guides, type Topic } from "./guides";
 import type { Metadata } from "next";
 import { locales, type Lang } from "./locales";
+import { validNumber } from "./whatsapp.mjs";
 
 export const origin = "https://tronsales.ai";
 export const urls = { en: origin + locales.en.path, zh: origin + locales.zh.path };
@@ -16,6 +17,17 @@ const copy = {
   },
 };
 
+const imageAlt = {
+  en: "TronSales: WhatsApp AI sales assistant for Malaysian businesses",
+  zh: "TronSales：为马来西亚企业打造的 WhatsApp AI 销售助手",
+};
+// Matches visible copy (hero and footer); no ratings, outcomes or customer counts.
+const about = {
+  en: "TronSales is an AI sales system from Malaysia that answers WhatsApp, Messenger and Instagram enquiries, follows up with customers and reports why leads were lost.",
+  zh: "TronSales 是来自马来西亚的 AI 销售系统，回复 WhatsApp、Messenger 和 Instagram 询问，跟进顾客，并分析客户流失的原因。",
+};
+const number = process.env.NEXT_PUBLIC_TRONSALES_WHATSAPP ?? "";
+
 export function pagePaths(topic?: Topic) {
   const en = topic ? origin + guidePath("en", topic) : urls.en;
   const zh = topic ? origin + guidePath("zh", topic) : urls.zh;
@@ -26,7 +38,7 @@ export function pageMetadata(lang: Lang, topic?: Topic): Metadata {
   const paths = pagePaths(topic);
   const url = paths[lang];
   const { title, description } = topic ? guides[topic][lang] : copy[lang];
-  const image = { url: `${origin}/tronsales-social.png`, width: 1200, height: 630, alt: "TronSales" };
+  const image = { url: `${origin}/tronsales-social.png`, width: 1200, height: 630, alt: imageAlt[lang] };
   return {
     metadataBase: new URL(origin),
     title, description,
@@ -55,8 +67,16 @@ export function searchGraph(lang: Lang, topic?: Topic) {
     "@graph": [
       {
         "@type": "Organization", ...organization,
-        name: "TronSales", url: urls.en,
+        name: "TronSales", url: urls.en, description: about[lang],
         logo: { "@type": "ImageObject", url: `${origin}/icon.png`, width: 192, height: 192 },
+        areaServed: { "@type": "Country", name: "Malaysia" },
+        ...(validNumber(number) ? {
+          contactPoint: {
+            "@type": "ContactPoint", contactType: "sales", telephone: `+${number}`,
+            url: `https://wa.me/${number}`, availableLanguage: ["English", "Chinese"],
+            areaServed: "MY",
+          },
+        } : {}),
       },
       {
         "@type": "WebSite", ...website, name: "TronSales", url: urls.en,

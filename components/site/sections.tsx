@@ -20,6 +20,7 @@ import { TronMark } from "@/components/site/mark";
 import { Beat, EASE, usePlayback } from "@/components/site/playback";
 import {
   CONTACT,
+  whatsappLink,
   demo,
   faq,
   features,
@@ -30,7 +31,7 @@ import {
   pricing,
   proof,
 } from "@/lib/content";
-import { useLang } from "@/lib/i18n";
+import { breaks, useLang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 function Shell({ children, className }: { children: ReactNode; className?: string }) {
@@ -73,8 +74,8 @@ export function Hero() {
         <div className="max-w-[740px]">
           {/* Chinese breaks only at the phrase marks in the copy, never mid-word. */}
           <h1 className={cn("font-display text-[clamp(34px,4.5vw,56px)] font-bold leading-[1.08] tracking-[-0.04em] text-ink", lang === "zh" && "break-keep [overflow-wrap:anywhere]")}>
-            <span className="block text-balance">{t(hero.title)}</span>
-            <span className="mt-1 block text-balance text-brand">{t(hero.titleAccent)}</span>
+            <span className="block text-balance">{breaks(t(hero.title))}</span>
+            <span className="mt-1 block text-balance text-brand">{breaks(t(hero.titleAccent))}</span>
           </h1>
           {/* Two roles, one line each, so the split between them is obvious. */}
           <ul className="mt-6 grid max-w-[560px] gap-2.5 text-[17px] leading-[1.6] text-muted-foreground sm:text-[18px]">
@@ -245,7 +246,7 @@ export function Pain() {
   return (
     <section id="pain" className="bg-secondary/60 py-24 sm:py-28">
       <Shell>
-        <H2 className="max-w-[640px]">{t(pain.title)}</H2>
+        <H2 className="max-w-[640px]">{breaks(t(pain.title))}</H2>
         {/* On wide screens the three cards share row heights (subgrid), so scenes,
             titles and text line up whatever the copy length or language. */}
         <div className="mt-12 grid gap-x-6 gap-y-12 lg:grid-cols-3 lg:gap-y-0">
@@ -592,7 +593,7 @@ export function Features() {
   return (
     <section id="features" className="bg-secondary/60 py-24 sm:py-28">
       <Shell>
-        <H2 className="max-w-[640px]">{t(features.title)}</H2>
+        <H2 className="max-w-[640px]">{breaks(t(features.title))}</H2>
         <dl className="mt-12 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
           {features.items.map((item) => (
             <div key={item.key} className="border-t border-ink/15 pt-6">
@@ -642,7 +643,7 @@ export function Pricing() {
     <section id="pricing" className="bg-secondary/60 py-24 sm:py-28">
       <Shell>
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <H2>{t(pricing.title)}</H2>
+          <H2>{breaks(t(pricing.title))}</H2>
           <p className="text-[14px] text-muted-foreground">{t(pricing.note)}</p>
         </div>
         <div className="mt-14 grid gap-5 lg:grid-cols-3">
@@ -745,7 +746,7 @@ function CurrentYear() {
 /* ---------------------------------------------------------------- finale */
 
 export function Finale({ links }: { links: ReactNode }) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   return (
     <>
       <section className="py-24 sm:py-28">
@@ -753,7 +754,7 @@ export function Finale({ links }: { links: ReactNode }) {
           <div className="relative overflow-hidden rounded-[36px] bg-brand-gradient px-6 py-20 text-center sm:px-16">
             <div className="relative flex flex-col items-center">
               <h2 className="max-w-[720px] break-keep [overflow-wrap:anywhere] font-display text-[clamp(30px,4.4vw,54px)] font-bold leading-[1.06] tracking-[-0.03em] text-balance text-white">
-                {t(finale.title)}
+                {breaks(t(finale.title))}
               </h2>
               <p className="mt-5 max-w-[480px] text-[17px] text-white">{t(finale.sub)}</p>
               <DemoButton className="mt-10 bg-white text-[15px] text-ink hover:bg-white/90" />
@@ -774,7 +775,10 @@ export function Finale({ links }: { links: ReactNode }) {
                 {CONTACT.whatsapp ? (
                   <a
                     className="underline-offset-4 hover:text-ink hover:underline"
-                    href={`https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}`}
+                    data-wa-intent="demo"
+                    href={whatsappLink(lang, "demo")}
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
                     WhatsApp {CONTACT.whatsapp}
                   </a>

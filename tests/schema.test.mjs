@@ -22,6 +22,11 @@ for(const [file,path,lang] of [['index.html','','en'],['zh.html','zh','zh-Hans']
     assert.equal(nodes.WebPage.inLanguage,lang);
     assert.equal(nodes.WebPage.mainEntity['@id'],nodes.Service['@id']);
     assert.equal(nodes.Service.provider['@id'],nodes.Organization['@id']);
+    assert.ok(nodes.Organization.description?.includes('TronSales'),'entity needs a plain description');
+    const cp=nodes.Organization.contactPoint;
+    assert.equal(cp['@type'],'ContactPoint');assert.match(cp.telephone,/^\+601\d{8,9}$/);
+    assert.equal(cp.url,'https://wa.me/'+cp.telephone.slice(1));
+    assert.ok(html.includes('href="https://wa.me/'+cp.telephone.slice(1)+'?'),'contact number must match the visible WhatsApp links');
     assert.doesNotMatch(raw,/aggregateRating|reviewCount|"price"|vercel\.app|<|85%/);
     const meta=Object.fromEntries([...html.matchAll(/<meta (?:name|property)="([^"]+)" content="([^"]+)"/g)].map(m=>m.slice(1,3)));
     assert.equal(new URL(meta['og:url']).href,site+path);
@@ -30,6 +35,7 @@ for(const [file,path,lang] of [['index.html','','en'],['zh.html','zh','zh-Hans']
     assert.equal(meta['og:image'],site+'tronsales-social.png');
     assert.equal(meta['twitter:image'],meta['og:image']);
     assert.equal(meta['twitter:card'],'summary_large_image');
+    assert.ok(meta['og:image:alt'].length>20&&meta['og:image:alt'].includes('WhatsApp'),'describe the preview image');
     assert.ok(meta.robots.includes('index, follow'));
     const visible=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'');
     assert.match(visible,/data-nosnippet/);

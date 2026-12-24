@@ -1,35 +1,12 @@
 import type { Copy } from "@/lib/i18n";
 
+import { displayNumber, messages, whatsappHref } from "@/lib/whatsapp.mjs";
+
 // Public business destination only. Never use a provider account or phone ID.
 const businessNumber = process.env.NEXT_PUBLIC_TRONSALES_WHATSAPP ?? "";
-const messages = {
-  privacy: {
-    en: "Hi, I came from the TronSales website. I have a privacy question.",
-    zh: "你好，我从 TronSales 官网过来，想咨询隐私问题。",
-  },
-  demo: {
-    en: "Hi, I came from the TronSales website. Could we arrange a demo?",
-    zh: "你好，我从 TronSales 官网过来，想预约演示。",
-  },
-  diy: {
-    en: "Hi, I saw the DIY plan on the TronSales website. What do I need to get started?",
-    zh: "你好，我在 TronSales 官网看到了自助版，想了解怎么开始。",
-  },
-  guided: {
-    en: "Hi, I came from the TronSales website. Could I book a Guided Launch demo?",
-    zh: "你好，我从 TronSales 官网过来，想预约指导启动版的演示。",
-  },
-  enterprise: {
-    en: "Hi, I saw Enterprise on the TronSales website. Could we discuss a custom quote?",
-    zh: "你好，我在 TronSales 官网看到了企业定制版，想咨询报价。",
-  },
-};
 export type DemoIntent = keyof typeof messages;
-export function whatsappLink(lang: keyof Copy, intent: DemoIntent = "demo") {
-  if (!/^601\d{8,9}$/.test(businessNumber)) {
-    throw new Error("Set NEXT_PUBLIC_TRONSALES_WHATSAPP to the approved Malaysian business number (international digits only).");
-  }
-  return `https://wa.me/${businessNumber}?text=${encodeURIComponent(messages[intent][lang])}`;
+export function whatsappLink(lang: keyof Copy, intent: DemoIntent = "demo"): string {
+  return whatsappHref(businessNumber, lang, intent);
 }
 export const demoVia = {
   hint: { en: "Opens WhatsApp. Review the message before you send it.", zh: "在 WhatsApp 打开，确认内容后再发送。" },
@@ -41,7 +18,7 @@ export const demoVia = {
  * client go here; anything left null is simply not shown.
  */
 export const CONTACT: { whatsapp: string | null; email: string | null; company: string | null } = {
-  whatsapp: null, // e.g. "+60 12-345 6789"
+  whatsapp: displayNumber(businessNumber), // approved public number (knowledge base A4)
   email: null,
   company: null, // registered name and SSM number
 };

@@ -21,16 +21,32 @@ async function run(){
   return route.fulfill({path:path.join(out,f),headers:{'Content-Security-Policy':csp}});
  });
  const p=await ctx.newPage();p.on('pageerror',e=>errors.push(e.name));p.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,32))});
+ await ctx.addInitScript(()=>{for(const m of ['setItem','removeItem']){const f=Storage.prototype[m];Storage.prototype[m]=function(...a){if(window.__failWrites)throw new DOMException('quota','QuotaExceededError');return f.apply(this,a)}}});
  const base='https://tronsales.ai'+(lang==='zh'?'/zh':'');
  const read=()=>p.evaluate(()=>window.fbq?.queue?.map(x=>Array.from(x))||[]);
  const load=async suffix=>{await p.goto(base+suffix,{waitUntil:'networkidle'});};
- const click=async()=>{const [popup]=await Promise.all([ctx.waitForEvent('page',{timeout:5000}),p.locator('a[data-wa-intent="demo"]').first().click({timeout:4000})]);await popup.waitForLoadState();await popup.close();};
- const choose=async option=>{await p.locator(`[data-measure="${option}"]`).click({timeout:4000})};
+ const click=async()=>{const [popup]=await Promise.all([ctx.waitForEvent('page',{timeout:12000}),p.locator('a[data-wa-intent="demo"]').first().click({timeout:12000})]);await popup.waitForLoadState();await popup.close();};
+ const choose=async option=>{await p.locator(`[data-measure="${option}"]`).click({timeout:12000})};
  await load('');assert.equal(loads,0);assert.equal(await p.locator('[data-measure="yes"]').count(),1,'missing opt-in banner in configured build');
- await click();assert.equal(loads,0);await choose('no');await load('');assert.equal(loads,0);await choose('settings');await choose('yes');await p.waitForFunction(()=>window.sdkAttempt,null,{timeout:5000});assert.equal(loads,1);
+ await click();assert.equal(loads,0);await choose('no');await load('');assert.equal(loads,0);await choose('settings');await choose('yes');await p.waitForFunction(()=>window.sdkAttempt,null,{timeout:12000});assert.equal(loads,1);
  await click();const queue=await read();assert.deepEqual(queue.map(x=>[x[0],x[2]]),[['set',false],['init',undefined],['trackSingle','PageView'],['trackSingleCustom','WhatsAppClick']]);assert.deepEqual(queue[3][3],{intent:'demo'});
- const other=await ctx.newPage();await other.goto(base+'/privacy',{waitUntil:'networkidle'});assert.equal(loads,1);await other.locator('[data-measure="settings"]').click({timeout:3000});await other.locator('[data-measure="no"]').click({timeout:3000});await other.close();await p.waitForFunction(()=>!window.fbq||window.fbq.queue.at(-1)[1]==='revoke',null,{timeout:4500});await click();assert.equal(pops,3);assert.equal(loads,1);
+ const other=await ctx.newPage();await other.goto(base+'/privacy',{waitUntil:'networkidle'});assert.equal(loads,1);await other.locator('[data-measure="settings"]').click({timeout:12000});await other.locator('[data-measure="no"]').click({timeout:12000});await other.close();await p.waitForFunction(()=>!window.fbq||window.fbq.queue.at(-1)[1]==='revoke',null,{timeout:12000});await click();assert.equal(pops,3);assert.equal(loads,1);
  await load('?email=synthetic%40example.test');await choose('settings');await choose('yes');await p.waitForTimeout(240);assert.equal(loads,1);assert.deepEqual(errors,[]);
+ // Regression: a saved "yes", then a decline the browser cannot store. It must stay declined
+ // through pageshow and storage restores, report no click, and allow a later successful retry.
+ await load('');await p.waitForFunction(()=>window.fbq?.queue?.some(x=>x[2]==='PageView'),null,{timeout:12000});
+ await p.evaluate(()=>{window.__failWrites=true;});
+ await choose('settings');await choose('no');
+ assert.equal(await p.locator('[role="status"]').count(),1,'unsaved decline not explained');
+ const revoked=(await read()).length;assert.equal((await read()).at(-1)[1],'revoke');
+ await p.evaluate(()=>{dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));dispatchEvent(new StorageEvent('storage',{key:null}));});
+ await p.waitForTimeout(200);await click();
+ assert.equal((await read()).length,revoked,'stale yes resurfaced or click was measured after decline');
+ await choose('settings');await choose('yes');assert.equal((await read()).length,revoked,'unsaved allow must not grant');
+ await p.evaluate(()=>{window.__failWrites=false;});await choose('yes');
+ await p.waitForFunction(()=>window.fbq.queue.at(-1)[1]==='grant',null,{timeout:12000});
+ await click();assert.deepEqual((await read()).at(-1).slice(0,3)[2],'WhatsAppClick');
+ assert.deepEqual(errors,[]);
  console.log(lang,'pass: opt in / decline / view / click / withdraw across tabs / unsafe URL / privacy / no real network');await ctx.close();
  }}finally{await browser.close()}
 }

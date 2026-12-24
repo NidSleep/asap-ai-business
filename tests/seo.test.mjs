@@ -31,7 +31,7 @@ for (const [lang, file, path, headline, topic] of pages) {
     const anchors=attrs(html,'a');
     for(const [code,,target] of pages) assert.ok(anchors.some(a=>a.hreflang===code&&a.href===target),`missing ${code} language link`);
     const book = anchors.filter(a=>a.href?.startsWith('https://wa.me/'));
-    assert.equal(book.length,6,'header, hero, three plans, final CTA must all reach WhatsApp');
+    assert.equal(book.length,7,'header, hero, three plans, final CTA and footer contact must all reach WhatsApp');
     assert.equal(new Set(book.map(a=>new URL(a.href).pathname)).size,1);
     for (const a of book) {
       const u=new URL(a.href);
@@ -46,5 +46,6 @@ for (const [lang, file, path, headline, topic] of pages) {
     assert.ok(!/t\.me\/|presale_copyabc_bot|telegram/i.test(html));
     for (const price of ['RM 500','RM 6,000']) assert.ok(html.includes(price));
     assert.doesNotMatch(html, /wave-mind-landing\.vercel\.app|noindex|Wave AI/i);
+    assert.ok(!html.includes('\u200b'),'invisible break characters in served text');
   });
 }
