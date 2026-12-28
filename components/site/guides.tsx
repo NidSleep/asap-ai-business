@@ -38,6 +38,16 @@ export function Guide({ lang, topic }: { lang: Lang; topic: Topic }) {
           <p className="mt-6 text-pretty text-xl text-ink-soft">{copy.answer}</p>
           <DemoLink intent={topic === "privacy" ? "privacy" : "demo"} size="lg" className="mt-8 text-base font-semibold">{topic === "privacy" ? (cn ? "联系 TronSales" : "Contact TronSales") : demo[lang]}</DemoLink>
           <DemoHint className="mt-3" />
+          {topic === "pricing" && (
+            <a className={`${link} mt-4`} href={guidePath(lang, "whatsapp-automation")}>
+              {cn ? "看 WhatsApp 报价后跟进示例" : "See a WhatsApp follow-up example"} →
+            </a>
+          )}
+          {topic === "whatsapp-automation" && (
+            <a className={`${link} mt-4`} href={guidePath(lang, "pricing")}>
+              {cn ? "查看价格，算算每月几单能回本" : "Check pricing and calculate your break-even point"} →
+            </a>
+          )}
         </div>
         <article aria-label={copy.label} className="flex flex-col gap-10 lg:pt-16">
           {copy.sections.map(([question, answer]) => (
