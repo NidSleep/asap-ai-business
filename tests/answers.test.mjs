@@ -4,12 +4,18 @@ import {readFileSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
 const root=process.env.EXPORT_DIR || 'out';
 const domain='https://tronsales.ai';
-const guides=['pricing','whatsapp-setup','privacy'];
+const guides=['pricing','whatsapp-setup','whatsapp-automation','privacy'];
 const strip=s=>s.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'');
 const seen=new Set();
 for(const prefix of ['', '/zh']) {
   const cn=!!prefix, lang=cn?'zh-Hans':'en';
   const home=strip(readFileSync(join(root,cn?'zh.html':'index.html'),'utf8'));
+  test(`${lang} homepage FAQ links directly to all sales guides`,()=>{
+    const faq=home.match(/<section id="faq"[^>]*>([\s\S]*?)<\/section>/)?.[1] || '';
+    for (const slug of guides.filter(s=>s!=='privacy')) {
+      assert.ok(faq.includes(`href="${prefix}/${slug}"`), `FAQ is missing ${slug}`);
+    }
+  });
   for(const slug of guides) test(`${lang} ${slug} accessible, linked, specific and self canonical`,()=>{
     const path=prefix+'/'+slug, file=join(root,path+'.html');
     assert.ok(home.includes(`href="${path}"`),'guide not linked from homepage');
@@ -39,7 +45,12 @@ for(const prefix of ['', '/zh']) {
     assert.deepEqual(crumbs.itemListElement.map(n=>n.item), [domain+(prefix||'/'),domain+path]);
     for(const c of crumbs.itemListElement)assert.ok(html.includes('>'+c.name+'<'));
     const visible=html.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ');
-    const facts=slug==='pricing'?(cn?['每月 RM 500','每年 RM 6,000','参考价']:['RM 500 per month','RM 6,000 per year','reference prices']):slug==='whatsapp-setup'?(cn?['WhatsApp Business','验证码','人工']:['WhatsApp Business','verification codes','human']):(cn?['Meta Pixel','撤回','WhatsApp']:['Meta Pixel','withdraw','WhatsApp']);
+    const facts={
+      pricing: cn?['每月 RM 500','每年 RM 6,000','参考价']:['RM 500 per month','RM 6,000 per year','reference prices'],
+      'whatsapp-setup': cn?['WhatsApp Business','验证码','人工']:['WhatsApp Business','verification codes','human'],
+      'whatsapp-automation': cn?['AI 销售','跟进','真人','槟城','示例']:['AI sales agent','follow up','person','Penang','example'],
+      privacy: cn?['Meta Pixel','撤回','WhatsApp']:['Meta Pixel','withdraw','WhatsApp'],
+    }[slug];
     for(const fact of facts)assert.ok(visible.includes(fact),fact);
   });
 }

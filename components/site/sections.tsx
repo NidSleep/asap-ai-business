@@ -708,12 +708,15 @@ export function Pricing() {
 
 /* ------------------------------------------------------------------- faq */
 
-export function Faq() {
+export function Faq({ children }: { children: ReactNode }) {
   const { t } = useLang();
   return (
     <section id="faq" className="py-24 sm:py-28">
       <Shell className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-20">
-        <H2>{t(faq.title)}</H2>
+        <div>
+          <H2>{t(faq.title)}</H2>
+          {children}
+        </div>
         <BouncyAccordion
           defaultValue={faq.items[0].id}
           // Long questions wrap instead of being cut off with an ellipsis on phones.

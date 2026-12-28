@@ -4,7 +4,7 @@ import {readFileSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
 const root=process.env.EXPORT_DIR ?? 'out';
 const origin='https://tronsales.ai';
-const topics=['', '/pricing', '/whatsapp-setup', '/privacy'];
+const topics=['', '/pricing', '/whatsapp-setup', '/whatsapp-automation', '/privacy'];
 const pairs=topics.map(suffix=>[origin+(suffix||'/'),origin+'/zh'+suffix]);
 const targets=pairs.flat();
 function read(file) {

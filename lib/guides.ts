@@ -1,7 +1,7 @@
 import type { Lang } from "./locales";
 import { pricing } from "./content";
 
-export const topics = ["pricing", "whatsapp-setup", "privacy"] as const;
+export const topics = ["pricing", "whatsapp-setup", "whatsapp-automation", "privacy"] as const;
 export type Topic = typeof topics[number];
 export const guidePath = (lang: Lang, topic: Topic) => `${lang === "zh" ? "/zh" : ""}/${topic}`;
 
@@ -60,6 +60,34 @@ export const guides: Record<Topic, Record<Lang, Guide>> = {
         ["需要准备哪些资料？", "准备产品清单、价格和计费周期、服务范围、营业时间及售后规则。标明哪些折扣需要审批。请用虚构例子，或先移除顾客姓名和联系方式。"],
         ["怎么测试人工接手？", "先问标准价格，再要求额外折扣。检查 AI 有没有按照价目表回答、把折扣交给真人确认，以及负责的同事有没有收到提醒。也试一次拒绝回电，确认系统不会把拒绝当成同意。"],
         ["点开 WhatsApp 就算预约成功了吗？", "还没有。你可以先修改预填的信息，发送后再和团队安排演示。收到时间确认后才算预约成功。"],
+      ],
+    },
+  },
+  "whatsapp-automation": {
+    en: {
+      label: "WhatsApp sales automation",
+      title: "WhatsApp automation for sales teams in Malaysia | TronSales",
+      description: "See how an AI sales agent handles a WhatsApp enquiry about delivery to Penang, what to ask before quoting and when a salesperson should take over.",
+      question: "Which WhatsApp replies can you automate?",
+      answer: "TronSales can answer routine questions from your price list, ask what the customer needs and follow up with their permission. Leave special discounts and delivery promises to your team.",
+      sections: [
+        ["What can an AI sales agent ask that an auto-reply can’t?", "A saved reply can send a catalogue. An AI sales agent can use what the buyer already said to ask for the one detail missing from a quote. If they gave the quantity, ask about the product, not the quantity again."],
+        ["“Can you deliver 20 boxes to Penang by Friday?”", "In this example, a packaging supplier sells three box sizes. A useful reply is: “Which size do you need? I’ll ask our team to check Friday delivery to Penang for 20 boxes.” A person should confirm stock, shipping cost and the delivery date before anyone makes a promise."],
+        ["When should the follow-up stop?", "If the buyer asks for a reminder tomorrow, follow up about the missing box size. If they say “I’ve ordered elsewhere”, close the enquiry. A useful test is to try both replies during a demo and check what happens next."],
+        ["How do you check whether it helps?", "Review a few enquiries with your team. Did the buyer have to repeat anything? Did sales get the product, quantity, destination and deadline? Count confirmed orders separately from WhatsApp clicks."],
+      ],
+    },
+    zh: {
+      label: "WhatsApp 销售自动化",
+      title: "马来西亚 WhatsApp 销售自动化：AI 如何跟进客户｜TronSales",
+      description: "用一笔送往槟城的询价，看 AI 销售助手如何追问报价所需的资料、何时交给真人确认，以及顾客说不用了之后该怎么做。",
+      question: "顾客在 WhatsApp 询价，哪些话可以交给 AI 回？",
+      answer: "TronSales 可以按价目表回答常见问题，问清顾客的需求，在对方同意后跟进。额外折扣、能否准时送到，留给销售人员确认。",
+      sections: [
+        ["AI 销售助手和自动回复有什么不同？", "固定回复可以发产品目录。AI 销售助手会根据顾客说过的话，追问报价还缺的资料。比如顾客已经说要 20 箱，就不用再问数量，可以直接问规格。"],
+        ["“要 20 箱，星期五能送到槟城吗？”", "这个示例里，商家有三种规格的纸箱。可以这样回：“请问您要哪种规格？我请同事查一下，20 箱能不能在星期五送到槟城。”库存、运费和到货日期都要等真人确认，不能先答应。"],
+        ["顾客没回复，还要继续跟进吗？", "如果顾客说“明天提醒我”，隔天就接着问规格。如果顾客说“已经跟别人订了”，就停止跟进。看演示时，可以分别试这两种回答，看看下一步有什么不同。"],
+        ["怎么判断自动化有没有帮上忙？", "和团队一起翻看几段询价记录。顾客有没有重复回答同一件事？销售接手时，能不能看出产品、数量、地点和期限？统计成交时，把确认的订单和 WhatsApp 点击分开算。"],
       ],
     },
   },

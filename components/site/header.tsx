@@ -57,7 +57,7 @@ export function Brand() {
     <a href="#top" aria-label="TronSales" className="inline-flex min-h-11 shrink-0 items-center">
       <Image
         src="/tronsales-light.png"
-        alt="tronsales.ai"
+        alt="TronSales"
         width={724}
         height={160}
         loading="eager"

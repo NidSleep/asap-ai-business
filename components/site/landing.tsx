@@ -1,4 +1,6 @@
 import { Header } from "@/components/site/header";
+import { GuideLinks } from "@/components/site/guides";
+import type { Lang } from "@/lib/locales";
 
 import {
   Faq,
@@ -11,7 +13,7 @@ import {
   Proof,
 } from "@/components/site/sections";
 
-export default function Landing({ links }: { links: React.ReactNode }) {
+export default function Landing({ lang }: { lang: Lang }) {
   return (
     <>
       <Header />
@@ -22,9 +24,9 @@ export default function Landing({ links }: { links: React.ReactNode }) {
         <Features />
         <Proof />
         <Pricing />
-        <Faq />
+        <Faq><GuideLinks lang={lang} salesOnly /></Faq>
       </main>
-      <Finale links={links} />
+      <Finale links={<GuideLinks lang={lang} />} />
     </>
   );
 }

@@ -42,6 +42,13 @@ export function pageMetadata(lang: Lang, topic?: Topic): Metadata {
   const image = { url: `${origin}/tronsales-social.png`, width: 1200, height: 630, alt: imageAlt[lang] };
   return {
     metadataBase: new URL(origin),
+    // Stable URLs for search crawlers and browsers that request the root ICO.
+    icons: {
+      icon: [
+        { url: "/favicon.ico", type: "image/x-icon", sizes: "16x16 32x32 48x48 96x96 192x192" },
+        { url: "/icon.png", type: "image/png", sizes: "192x192" },
+      ],
+    },
     title, description,
     alternates: { canonical: url, languages: paths.alternates },
     robots: { index: true, follow: true, "max-image-preview": "large" },
@@ -80,7 +87,7 @@ export function searchGraph(lang: Lang, topic?: Topic) {
         } : {}),
       },
       {
-        "@type": "WebSite", ...website, name: "TronSales", url: urls.en,
+        "@type": "WebSite", ...website, name: "TronSales", alternateName: "tronsales.ai", url: urls.en,
         publisher: organization, inLanguage: [locales.en.html, locales.zh.html],
       },
       {

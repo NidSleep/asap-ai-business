@@ -6,11 +6,14 @@ import { DemoLink, DemoHint } from "./demo-link";
 
 const link = "inline-flex min-h-11 items-center text-sm font-semibold text-brand-strong underline-offset-4 hover:underline focus-visible:outline-2";
 
-export function GuideLinks({ lang, current }: { lang: Lang; current?: Topic }) {
+export function GuideLinks({ lang, current, salesOnly = false }: { lang: Lang; current?: Topic; salesOnly?: boolean }) {
   return (
-    <nav aria-label={lang === "zh" ? "实用指南" : "Guides"} className="flex flex-wrap items-center gap-x-6">
-      {topics.filter(topic => topic !== current).map(topic => (
-        <a className={link} key={topic} href={guidePath(lang, topic)}>{guides[topic][lang].label}</a>
+    <nav aria-label={salesOnly ? (lang === "zh" ? "销售指南" : "Sales guides") : (lang === "zh" ? "实用指南" : "Guides")}
+      className={salesOnly ? "mt-6 flex flex-col items-start" : "flex flex-wrap items-center gap-x-6"}>
+      {topics.filter(topic => topic !== current && (!salesOnly || topic !== "privacy")).map(topic => (
+        <a className={link} key={topic} href={guidePath(lang, topic)}>
+          {guides[topic][lang].label}{salesOnly && <span aria-hidden="true" className="ml-2">→</span>}
+        </a>
       ))}
     </nav>
   );
