@@ -8,7 +8,7 @@ web
 
 ## Users
 
-Owners and managers of small and medium businesses in Malaysia, in any industry, who sell through chat apps. Many enquiries arrive on WhatsApp, Messenger and Instagram, often after hours, and the team cannot reply fast enough or keep following up. They read in English or Chinese (both are supported; the page follows the visitor's browser language).
+Owners and managers of small and medium businesses in Malaysia, in any industry, who sell through chat apps. Many enquiries arrive on WhatsApp, Messenger and Instagram, often after hours, and the team cannot reply fast enough or keep following up. They read in English, Chinese or Bahasa Melayu (all three are supported; the URL sets the language and English is the fallback).
 
 They meet Wave AI on its landing page while deciding whether to try an AI sales system. Their job on the page is to understand what it does differently from an ordinary chatbot, judge whether it fits their business and budget, and book a short Zoom demo.
 
@@ -49,7 +49,8 @@ Most chatbots stop at level 1 or 2; Wave AI works at levels 3 and 4. The core li
   - AI does not replace the sales team; it handles screening, follow-up and questions so people focus on high-intent customers and complex negotiation.
   - The AI's tone is natural and warm; it sends short split messages and follows context.
   - It connects to existing WhatsApp via the WhatsApp Business API and other major platforms.
-- The site is bilingual (English / 中文). Language switching is a low-key footer control, not a header feature.
+  - The AI assistant can reply to customers in Bahasa Melayu as well as English and Chinese (owner confirmed). Nothing says the dashboard or other interfaces are in Malay.
+- The site is in English, 中文 and Bahasa Melayu. Language switching is a low-key control: footer links, the phone menu, and a small disclosure in the desktop and guide headers. It always keeps the current page.
 - Undecided:
   - Calendly link: "Book a demo" falls back to the client's Telegram Agent until it arrives.
   - Domain: an existing company subdomain (e.g. ai.<company>.com) or a new domain.
@@ -75,4 +76,4 @@ Most chatbots stop at level 1 or 2; Wave AI works at levels 3 and 4. The core li
 2. **Show the conversation.** The product is a chat; real-feeling message flows prove it better than adjectives.
 3. **Claims need proof.** Numbers and cases appear as proven only with the client's evidence; until then, keep them out or clearly mark them.
 4. **One action.** Booking a Zoom demo is the goal; everything else supports it.
-5. **Two languages, one product.** English and Chinese are equal; neither is a translation afterthought.
+5. **Three languages, one product.** English, Chinese and Malay are equal; none is a translation afterthought. Malay copy is plain Malaysian Bahasa Melayu and keeps common English terms (WhatsApp, chatbot, AI, demo, lead, CRM).

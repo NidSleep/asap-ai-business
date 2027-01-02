@@ -33,6 +33,7 @@ import {
   proof,
 } from "@/lib/content";
 import { breaks, useLang } from "@/lib/i18n";
+import type { Lang } from "@/lib/locales";
 import { cn } from "@/lib/utils";
 
 function Shell({ children, className }: { children: ReactNode; className?: string }) {
@@ -347,6 +348,12 @@ function LevelVisual({ level }: { level: string }) {
   return level === "l3" ? <FollowUpVisual /> : <ReportVisual />;
 }
 
+const levelLabel: Record<Lang, (n: number) => string> = {
+  en: (n) => `Level ${n}`,
+  zh: (n) => `第 ${n} 层`,
+  ms: (n) => `Tahap ${n}`,
+};
+
 const FOLLOW_UP_BEATS = [250, 650, 650, 650];
 
 /** Level 3: the follow-up days light up in turn, ending on the booking. */
@@ -499,7 +506,7 @@ function LevelPicker({ value, onChange }: { value: string; onChange: (key: strin
                         g.ours ? (selected ? "text-white/80" : "text-white/55") : "text-muted-foreground",
                       )}
                     >
-                      {lang === "zh" ? `第 ${n} 层` : `Level ${n}`}
+                      {levelLabel[lang](n)}
                     </span>
                     <span
                       className={cn(
@@ -709,7 +716,9 @@ export function Pricing() {
 /* ------------------------------------------------------------------- faq */
 
 export function Faq({ children }: { children: ReactNode }) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
+  // Some answers apply to one language only (e.g. replying in Bahasa Melayu).
+  const items = faq.items.filter((item) => !("only" in item) || item.only === lang);
   return (
     <section id="faq" className="py-24 sm:py-28">
       <Shell className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-20">
@@ -725,7 +734,7 @@ export function Faq({ children }: { children: ReactNode }) {
             // The item card clips overflow, so the focus ring is drawn inside it.
             trigger: "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-[var(--focus-ring)] focus-visible:-outline-offset-4",
           }}
-          items={faq.items.map((item) => ({ id: item.id, title: t(item.q), description: t(item.a) }))}
+          items={items.map((item) => ({ id: item.id, title: t(item.q), description: t(item.a) }))}
         />
       </Shell>
     </section>

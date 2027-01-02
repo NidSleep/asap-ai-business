@@ -1,9 +1,10 @@
-import type { Lang } from "./locales";
+import { locales, type Lang } from "./locales";
 import { pricing } from "./content";
 
 export const topics = ["pricing", "whatsapp-setup", "whatsapp-automation", "privacy"] as const;
 export type Topic = typeof topics[number];
-export const guidePath = (lang: Lang, topic: Topic) => `${lang === "zh" ? "/zh" : ""}/${topic}`;
+// English lives at the root; every other language under its own prefix.
+export const guidePath = (lang: Lang, topic: Topic) => `${lang === "en" ? "" : locales[lang].path}/${topic}`;
 
 const [diy, guided] = pricing.tiers;
 type Guide = { label: string; title: string; description: string; question: string; answer: string; sections: [string, string][] };
@@ -36,6 +37,19 @@ export const guides: Record<Topic, Record<Lang, Guide>> = {
         ["确认报价前，要问清楚什么？", "先问每月包含多少使用积分、用完后怎么算，以及消息费用和系统对接是否另计。如果要接 CRM，准备好需要同步的字段和负责跟进的团队。"],
       ],
     },
+    ms: {
+      label: "Pelan dan harga",
+      title: "Harga chatbot AI WhatsApp di Malaysia | TronSales",
+      description: `Bandingkan DIY ${diy.price} sebulan dengan Pelancaran Berpandu ${guided.price} setahun. Lihat siapa sediakan chatbot dan apa yang perlu disemak dalam sebut harga.`,
+      question: "Berapa harga chatbot AI WhatsApp di Malaysia?",
+      answer: `TronSales DIY kira-kira ${diy.price} sebulan. Pelancaran Berpandu kira-kira ${guided.price} setahun. Pelan Perusahaan diberi sebut harga berasingan. Ini harga rujukan. Pelan dan harga sebenar akan disahkan semasa demo mengikut keperluan anda.`,
+      sections: [
+        ["Kenapa pilih Pelancaran Berpandu jika kos bulanannya nampak sama?", "Bezanya ialah siapa yang buat persediaan. Dengan DIY, pasukan anda sendiri menyediakan jawapan dan menguji perbualan. Pelancaran Berpandu dibil setahun sekali dan termasuk bantuan persediaan individu, ujian, pelarasan dan latihan pasukan."],
+        ["Berapa banyak pesanan tambahan untuk menampung kos?", "Mulakan dengan untung kasar setiap pesanan, kemudian tolak kos lain yang naik setiap kali ada jualan. Jika bakinya sifar atau negatif, pesanan tambahan tidak dapat menampung kos chatbot. Jika positif, bahagikan jumlah kos chatbot bulanan dengan baki itu dan bundarkan ke atas. Pada RM 500 sebulan dan baki RM 120 setiap pesanan, empat pesanan tambahan hanya menampung RM 480. Anda perlukan lima. Ini contoh bajet, bukan ramalan jualan."],
+        ["Bila auto reply biasa sudah cukup?", "Jika kebanyakan orang cuma mahu tahu waktu operasi atau pautan menu, cuba balasan tersimpan dulu. Jika pembeli perlukan sebut harga yang berbeza dan pasukan anda selalu terlupa siapa yang perlu dihubungi semula, uji ejen jualan AI dengan pertanyaan seperti itu sebelum memilih pelan."],
+        ["Apa yang perlu disemak sebelum terima sebut harga?", "Tanya berapa kredit penggunaan yang termasuk, apa yang berlaku bila kredit habis, dan caj mesej atau integrasi mana yang dikira berasingan. Untuk sambungan CRM khas, terangkan medan mana yang perlu dipindahkan dan pasukan mana yang patut menerima setiap pertanyaan."],
+      ],
+    },
   },
   "whatsapp-setup": {
     en: {
@@ -62,6 +76,19 @@ export const guides: Record<Topic, Record<Lang, Guide>> = {
         ["需要准备哪些资料？", "准备产品清单、价格和计费周期、服务范围、营业时间及售后规则。标明哪些折扣需要审批。请用虚构例子，或先移除顾客姓名和联系方式。"],
         ["怎么测试人工接手？", "先问标准价格，再要求额外折扣。检查 AI 有没有按照价目表回答、把折扣交给真人确认，以及负责的同事有没有收到提醒。也试一次拒绝回电，确认系统不会把拒绝当成同意。"],
         ["点开 WhatsApp 就算预约成功了吗？", "还没有。你可以先修改预填的信息，发送后再和团队安排演示。收到时间确认后才算预约成功。"],
+      ],
+    },
+    ms: {
+      label: "Persediaan WhatsApp",
+      title: "Persediaan WhatsApp Business untuk pembantu jualan AI | TronSales",
+      description: "Semak nombor WhatsApp Business sedia ada, sediakan jawapan yang diluluskan dan uji bila AI patut serahkan pertanyaan kepada staf sebelum dilancarkan.",
+      question: "Boleh guna nombor WhatsApp sedia ada?",
+      answer: "Mungkin boleh. TronSales menggunakan WhatsApp Business API. Beritahu kami sama ada anda guna aplikasi WhatsApp Business, penyedia API atau kedua-duanya. Kekalkan persediaan semasa sehingga pasukan kami mengesahkan pilihan anda.",
+      sections: [
+        ["Perlu pindahkan nombor untuk demo?", "Tidak. Mulakan dengan satu soalan biasa dan jawapan yang telah diluluskan. Menempah demo tidak bermakna anda memberi akses akaun atau memindahkan nombor. Jangan sesekali hantar kata laluan, kod pengesahan atau kunci API dalam chat."],
+        ["Apa yang perlu saya sediakan?", "Sediakan senarai produk, harga berserta tempoh bil, kawasan servis, waktu operasi dan peraturan selepas jualan. Tandakan diskaun yang perlukan kelulusan. Guna contoh rekaan, atau buang dulu nama dan maklumat hubungan pelanggan."],
+        ["Bagaimana nak uji serahan kepada staf?", "Cuba tanya harga yang disenaraikan, kemudian minta diskaun khas. Pastikan pembantu AI guna harga yang diluluskan, serahkan soal diskaun kepada staf dan beri notis kepada staf yang betul. Uji penolakan juga: pelanggan yang menolak panggilan semula tidak boleh dianggap memberi kebenaran."],
+        ["Adakah membuka WhatsApp bermakna demo sudah ditempah?", "Tidak. Anda boleh ubah mesej sebelum menghantarnya. Permintaan demo hanya memulakan perbualan. Masa demo ditempah selepas anda menerima pengesahan berasingan."],
       ],
     },
   },
@@ -92,6 +119,19 @@ export const guides: Record<Topic, Record<Lang, Guide>> = {
         ["怎么判断自动化有没有帮上忙？", "和团队一起翻看几段询价记录。顾客有没有重复回答同一件事？销售接手时，能不能看出产品、数量、地点和期限？统计成交时，把确认的订单和 WhatsApp 点击分开算。"],
       ],
     },
+    ms: {
+      label: "Automasi jualan WhatsApp",
+      title: "Automasi WhatsApp untuk pasukan jualan di Malaysia | TronSales",
+      description: "Cara buat susulan selepas sebut harga WhatsApp: contoh mesej untuk pertanyaan penghantaran ke Pulau Pinang, bila perlu berhenti dan senarai semak serahan.",
+      question: "Pelanggan senyap selepas sebut harga di WhatsApp? Begini cara susulan",
+      answer: "Jika pembeli setuju untuk diingatkan, sebut apa yang mereka tanya dan tawarkan satu langkah seterusnya yang berguna. TronSales boleh buat susulan untuk pertanyaan rutin. Serahkan diskaun khas dan janji penghantaran kepada pasukan anda.",
+      sections: [
+        ["Apa yang ejen jualan AI boleh tanya, tetapi auto reply tidak boleh?", "Balasan tersimpan boleh menghantar katalog. Ejen jualan AI boleh guna apa yang pembeli sudah beritahu untuk bertanya satu butiran yang masih kurang untuk sebut harga. Jika mereka sudah beri kuantiti, tanya tentang produk, bukan kuantiti lagi."],
+        ["“Boleh hantar 20 kotak ke Pulau Pinang sebelum Jumaat?”", "Dalam contoh ini, pembekal pembungkusan menjual tiga saiz kotak. Balasan yang berguna: “Saiz mana yang anda perlukan? Saya akan minta pasukan kami semak penghantaran 20 kotak ke Pulau Pinang sebelum Jumaat.” Staf perlu mengesahkan stok, kos penghantaran dan tarikh penghantaran sebelum sebarang janji dibuat."],
+        ["Apa nak tanya selepas hantar sebut harga?", "Jika pembeli setuju untuk diingatkan, sambung dari perbualan terakhir: “Hai, tentang 20 kotak untuk Pulau Pinang, nak saya semak kos penghantaran atau bandingkan dengan ambil sendiri?” Beri mereka satu pilihan yang berguna. Jika mereka kata sudah tempah di tempat lain, ucapkan terima kasih dan berhenti."],
+        ["Bagaimana nak tahu ia membantu?", "Semak beberapa pertanyaan bersama pasukan anda. Adakah pembeli perlu mengulang apa-apa? Adakah pasukan jualan dapat tahu produk, kuantiti, destinasi dan tarikh akhir? Kira pesanan yang disahkan secara berasingan daripada klik WhatsApp."],
+      ],
+    },
   },
   privacy: {
     en: {
@@ -118,6 +158,19 @@ export const guides: Record<Topic, Record<Lang, Guide>> = {
         ["这个网站会记录什么？", "网站托管服务会处理载入和保护网页所需的技术请求。启用 Meta Pixel 时，只有在你同意后才会使用这项可选的广告衡量功能。Meta 可能收到网页地址、浏览器和设备资料、识别码、浏览及 WhatsApp 按钮点击事件。我们不会把聊天内容或联系方式加进这些事件。"],
         ["可以更改选择吗？", "可以。若网站提供广告衡量选项，在「Cookie 设置」中可以同意、拒绝或撤回本浏览器的授权。拒绝也能预约演示。如需移除已保存的浏览器资料，请在浏览器中清除此网站的 Cookie 和存储空间。"],
         ["如何查询已经提供的资料？", "请通过 WhatsApp 联系 TronSales 团队，提出查阅、更正、删除资料或停止联系的要求。发送前可以自行修改预填的信息。"],
+      ],
+    },
+    ms: {
+      label: "Privasi laman web",
+      title: "Privasi laman web dan pertanyaan WhatsApp | TronSales",
+      description: "Cara laman web TronSales membuka WhatsApp, cara memilih pengukuran iklan pilihan dan cara bertanya pasukan kami tentang maklumat yang anda kongsi.",
+      question: "Apa berlaku bila saya minta demo?",
+      answer: "Butang ini membuka WhatsApp dengan mesej cadangan. Ia tidak menghantar mesej atau mengesahkan temu janji. WhatsApp memproses pautan itu sebaik sahaja anda membukanya, walaupun anda tidak menghantar mesej.",
+      sections: [
+        ["Siapa boleh lihat pertanyaan saya?", "Jika anda menghantar mesej, TronSales boleh guna maklumat hubungan WhatsApp anda dan apa yang anda kongsi untuk menjawab pertanyaan anda. Staf yang diberi kuasa mungkin menerima notifikasi dengan butiran berkaitan. Jangan masukkan kata laluan, maklumat pembayaran atau rekod peribadi pelanggan."],
+        ["Apa yang laman web ini ukur?", "Perkhidmatan hosting memproses permintaan teknikal untuk memaparkan dan melindungi laman web ini. Apabila diaktifkan, pengukuran Meta Pixel pilihan memerlukan kebenaran anda. Meta mungkin menerima alamat halaman, maklumat pelayar dan peranti, pengecam, paparan halaman dan klik butang WhatsApp untuk pengukuran iklan. Kami tidak menambah mesej chat atau maklumat hubungan ke dalam acara tersebut."],
+        ["Boleh saya ubah pilihan saya?", "Boleh. Jika pengukuran iklan tersedia, guna Tetapan kuki untuk membenarkan, menolak atau menarik balik kebenaran pada pelayar ini. Anda masih boleh minta demo tanpa bersetuju. Untuk membuang data pelayar sedia ada, kosongkan kuki dan storan laman ini dalam pelayar anda."],
+        ["Ada soalan tentang maklumat yang anda kongsi?", "Hubungi TronSales di WhatsApp dan minta pasukan kami menyemak, membetulkan atau memadam maklumat anda, atau berhenti menghubungi anda. Anda boleh ubah mesej cadangan dulu."],
       ],
     },
   },

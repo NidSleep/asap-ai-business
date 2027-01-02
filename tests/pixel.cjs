@@ -6,7 +6,7 @@ const out=process.env.EXPORT_DIR||'out';
 const csp=JSON.parse(fs.readFileSync('vercel.json')).headers[0].headers.find(x=>x.key==='Content-Security-Policy').value;
 async function run(){
  const browser=await chromium.launch({...(process.env.CHROME?{executablePath:process.env.CHROME}:{}),headless:true});
- try {for (const lang of ['en','zh']){
+ try {for (const lang of ['en','zh','ms']){
  const ctx=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block',reducedMotion:'reduce'});
  const errors=[];let loads=0,pops=0;
  await ctx.route('**/*',async route=>{
@@ -16,13 +16,13 @@ async function run(){
   }
   if(u.hostname==='wa.me'){pops++;return route.fulfill({contentType:'text/html',body:'Navigation intercepted'});}
   if(u.origin!=='https://tronsales.ai'){errors.push(u.hostname);return route.abort();}
-  const f=u.pathname==='/'?'index.html':u.pathname.slice(1)+(/^\/(zh|privacy|zh\/privacy)$/.test(u.pathname)?'.html':'');
+  const f=u.pathname==='/'?'index.html':u.pathname.slice(1)+(/^\/(zh|ms|privacy|zh\/privacy|ms\/privacy)$/.test(u.pathname)?'.html':'');
   if(!fs.existsSync(path.join(out,f))){errors.push(f);return route.abort();}
   return route.fulfill({path:path.join(out,f),headers:{'Content-Security-Policy':csp}});
  });
  const p=await ctx.newPage();p.on('pageerror',e=>errors.push(e.name));p.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,32))});
  await ctx.addInitScript(()=>{for(const m of ['setItem','removeItem']){const f=Storage.prototype[m];Storage.prototype[m]=function(...a){if(window.__failWrites)throw new DOMException('quota','QuotaExceededError');return f.apply(this,a)}}});
- const base='https://tronsales.ai'+(lang==='zh'?'/zh':'');
+ const base='https://tronsales.ai'+(lang==='en'?'':'/'+lang);
  const read=()=>p.evaluate(()=>window.fbq?.queue?.map(x=>Array.from(x))||[]);
  const load=async suffix=>{await p.goto(base+suffix,{waitUntil:'networkidle'});};
  const click=async()=>{const [popup]=await Promise.all([ctx.waitForEvent('page',{timeout:12000}),p.locator('a[data-wa-intent="demo"]').first().click({timeout:12000})]);await popup.waitForLoadState();await popup.close();};
@@ -37,7 +37,7 @@ async function run(){
  await load('');await p.waitForFunction(()=>window.fbq?.queue?.some(x=>x[2]==='PageView'),null,{timeout:12000});
  await p.evaluate(()=>{window.__failWrites=true;});
  await choose('settings');await choose('no');
- assert.match(await p.locator('[role="status"]').innerText(),/could not save|无法保存/,'unsaved decline not explained');
+ assert.match(await p.locator('[role="status"]').innerText(),/could not save|无法保存|tidak dapat menyimpan/,'unsaved decline not explained');
  const revoked=(await read()).length;assert.equal((await read()).at(-1)[1],'revoke');
  await p.evaluate(()=>{dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));dispatchEvent(new StorageEvent('storage',{key:null}));});
  await p.waitForTimeout(200);await click();

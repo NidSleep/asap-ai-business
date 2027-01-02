@@ -15,6 +15,7 @@ import {
 import { TronMark } from "@/components/site/mark";
 import { chatUi, type Line } from "@/lib/content";
 import { useLang, type Copy } from "@/lib/i18n";
+import { locales } from "@/lib/locales";
 import { cn } from "@/lib/utils";
 
 /** Business name row at the top of a chat screen. */
@@ -53,14 +54,15 @@ export function ChatHeader({
 /** The customer's words, with a gloss in the page language when it differs. */
 function Said({ line }: { line: Line }) {
   const { lang } = useLang();
+  const gloss = lang === line.lang ? undefined : line.gloss[lang];
   return (
     <>
-      <span lang={line.lang === "zh" ? "zh-Hans" : "en"} className="block">
+      <span lang={locales[line.lang].html} className="block">
         {line.text}
       </span>
-      {lang !== line.lang ? (
+      {gloss ? (
         <span className="mt-0.5 block text-[11.5px] leading-[1.45] opacity-60">
-          {line.gloss}
+          {gloss}
         </span>
       ) : null}
     </>

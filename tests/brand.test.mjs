@@ -25,7 +25,7 @@ test('favicon fallback includes the original TronSales mark and smaller sizes', 
   }
 });
 
-for (const file of ['index.html', 'zh.html']) {
+for (const file of ['index.html', 'zh.html', 'ms.html']) {
   test(`${file}: stable icon URLs and consistent TronSales identity`, () => {
     const html = read(file).toString();
     const icons = [...html.matchAll(/<link rel="icon" href="([^"]+)"/g)].map(m => m[1]);

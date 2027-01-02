@@ -11,9 +11,9 @@ test('only a configured production URL with an affirmative choice can load Meta'
   const {canMeasure}=await load();
   for(const choice of ['no',null,'yesplease',undefined])assert.equal(canMeasure(id,choice,url,''),false);
   for(const invalid of ['',undefined,'123a',id+' '])assert.equal(canMeasure(invalid,'yes',url,''),false);
-  for(const unsafe of ['https://preview.vercel.app/',url+'privacy',url+'zh/privacy',url+'?email=person',url+'?utm_source=person%40example.org',url+'#secret',url+'staff'])assert.equal(canMeasure(id,'yes',unsafe,''),false);
+  for(const unsafe of ['https://preview.vercel.app/',url+'privacy',url+'zh/privacy',url+'ms/privacy',url+'ms/whatsapp-automation',url+'msx',url+'?email=person',url+'?utm_source=person%40example.org',url+'#secret',url+'staff'])assert.equal(canMeasure(id,'yes',unsafe,''),false);
   assert.equal(canMeasure(id,'yes',url,'https://another.test/?name=private'),false);
-  for(const safe of [url,url+'zh',url+'zh/pricing',url+'whatsapp-setup',url+'?utm_source=facebook&fbclid=ABC_123#faq'])assert.equal(canMeasure(id,'yes',safe,''),true);
+  for(const safe of [url,url+'zh',url+'zh/pricing',url+'ms',url+'ms/pricing',url+'ms/whatsapp-setup',url+'whatsapp-setup',url+'?utm_source=facebook&fbclid=ABC_123#faq'])assert.equal(canMeasure(id,'yes',safe,''),true);
 });
 test('consented manual events only: one view and a custom outbound click, never a lead',async()=>{
   const {createMeter}=await load();
@@ -66,7 +66,7 @@ test('SDK restricted to the Meta host and collector, no unconditional noscript b
   assert.ok(policy.split(';').find(d=>d.includes('script-src')).includes('https://connect.facebook.net'));
   for (const kind of ['connect-src','img-src']) assert.ok(policy.split(';').find(d=>d.includes(kind)).includes('https://www.facebook.com/tr'));
   assert.ok(!policy.includes('*.facebook'));
-  for(const file of ['index.html','zh.html','privacy.html','zh/privacy.html']){
+  for(const file of ['index.html','zh.html','ms.html','privacy.html','zh/privacy.html','ms/privacy.html']){
     const html=readFileSync((process.env.EXPORT_DIR || 'out')+'/'+file,'utf8');
     assert.ok(!/<(?:img|script|link)[^>]+(?:src|href)="https:\/\/(?:www\.facebook\.com|connect\.facebook\.net)/i.test(html));
   }

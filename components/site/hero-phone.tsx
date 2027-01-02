@@ -43,8 +43,8 @@ function useLoop() {
 }
 
 const loopCopy = {
-  pause: { en: "Pause animation", zh: "暂停动画" },
-  play: { en: "Play animation", zh: "播放动画" },
+  pause: { en: "Pause animation", zh: "暂停动画", ms: "Jeda animasi" },
+  play: { en: "Play animation", zh: "播放动画", ms: "Main animasi" },
 };
 
 /**

@@ -4,7 +4,7 @@ import { Fragment, createContext, useContext, useMemo, type ReactNode } from "re
 import type { Lang } from "./locales";
 
 export type { Lang };
-export type Copy = { en: string; zh: string };
+export type Copy = Record<Lang, string>;
 
 type LangContextValue = { lang: Lang; t: (copy: Copy) => string };
 const LangContext = createContext<LangContextValue | null>(null);

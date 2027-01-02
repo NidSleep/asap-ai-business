@@ -9,7 +9,9 @@ const origin = 'https://tronsales.ai';
 const pages = [
   ['en', 'index.html', '/', 'Stop losing customers', 'AI sales'],
   ['zh-Hans', 'zh.html', '/zh', '别再因为回复慢', '销售'],
+  ['ms', 'ms.html', '/ms', 'Jangan hilang pelanggan', 'Jualan'],
 ];
+const site = {en:'website','zh-Hans':'官网',ms:'laman web'};
 const attrs = (text,tag) => [...text.matchAll(new RegExp(`<${tag}\\b([^>]*)>`, 'gi'))].map(m =>
   Object.fromEntries([...m[1].matchAll(/([\w-]+)="([^"]*)"/g)].map(x => [x[1].toLowerCase(),x[2]])));
 for (const [lang, file, path, headline, topic] of pages) {
@@ -22,8 +24,8 @@ for (const [lang, file, path, headline, topic] of pages) {
     // browser-parsed destinations, retaining path, query and fragment checks.
     assert.deepEqual(links.filter(l=>l.rel==='canonical').map(l=>new URL(l.href).href),[origin+path]);
     const alternates=links.filter(l=>l.rel==='alternate' && l.hreflang);
-    assert.equal(alternates.length,3);
-    assert.deepEqual(Object.fromEntries(alternates.map(l=>[l.hreflang,new URL(l.href).href])),{en:origin+'/', 'zh-Hans':origin+'/zh', 'x-default':origin+'/'});
+    assert.equal(alternates.length,4);
+    assert.deepEqual(Object.fromEntries(alternates.map(l=>[l.hreflang,new URL(l.href).href])),{en:origin+'/', 'zh-Hans':origin+'/zh', ms:origin+'/ms', 'x-default':origin+'/'});
     const title = html.match(/<title>(.*?)<\/title>/i)?.[1] ?? '';
     for (const keyword of ['TronSales','WhatsApp',topic]) assert.ok(title.toLowerCase().includes(keyword.toLowerCase()), title);
     const h1=[...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)];
@@ -39,7 +41,7 @@ for (const [lang, file, path, headline, topic] of pages) {
       if(process.env.NEXT_PUBLIC_TRONSALES_WHATSAPP) assert.ok(u.pathname==='/'+process.env.NEXT_PUBLIC_TRONSALES_WHATSAPP);
       assert.deepEqual([...u.searchParams.keys()], ['text']);
       const message=u.searchParams.get('text');
-      assert.ok(message.includes('TronSales') && message.includes(lang==='en'?'website':'官网'));
+      assert.ok(message.includes('TronSales') && message.includes(site[lang]));
       assert.ok(!/https?:|@|\d{6}|fbclid|utm_/i.test(message));
       assert.ok(a.target==='_blank' && a.rel.includes('noreferrer'));
     }
